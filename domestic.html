@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domestic Tours – Jolly Holidays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.filter-bar {
+  display: flex; gap: 0.75rem; flex-wrap: wrap;
+  justify-content: center; margin-bottom: 3rem;
+}
+.filter-btn {
+  padding: 0.5rem 1.25rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50px; color: var(--text-muted);
+  font-family: var(--font-body); font-size: 0.85rem; font-weight: 500;
+  cursor: pointer; transition: var(--transition);
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--gold); border-color: var(--gold);
+  color: var(--dark); font-weight: 700;
+}
+.domestic-featured {
+  display: grid; grid-template-columns: 1.6fr 1fr;
+  gap: 1.5rem; margin-bottom: 1.5rem;
+}
+.domestic-featured .tour-card { height: 420px; }
+.domestic-featured .tour-card .tour-img-wrap { height: 100%; }
+.domestic-grid-3 {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.domestic-grid-4 {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+}
+.region-label {
+  display: flex; align-items: center; gap: 1rem;
+  margin: 3rem 0 1.5rem;
+}
+.region-label h3 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem; white-space: nowrap;
+}
+.region-label::after {
+  content: '';
+  flex: 1; height: 1px;
+  background: linear-gradient(to right, rgba(201,168,76,0.3), transparent);
+}
+.season-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.5px;
+  background: rgba(201,168,76,0.15);
+  color: var(--gold-light);
+  border: 1px solid rgba(201,168,76,0.3);
+  margin-top: 0.3rem;
+}
+.package-includes {
+  display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem;
+}
+.incl-tag {
+  font-size: 0.7rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.06);
+  color: var(--text-muted);
+}
+.domestic-cta-strip {
+  background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.03));
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 24px; padding: 3rem;
+  text-align: center; margin-top: 4rem;
+}
+.domestic-cta-strip h3 {
+  font-family: var(--font-heading); font-size: 2rem; margin-bottom: 0.75rem;
+}
+.domestic-cta-strip p { color: var(--text-muted); margin-bottom: 2rem; }
+@media (max-width: 1024px) {
+  .domestic-featured { grid-template-columns: 1fr 1fr; }
+  .domestic-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .domestic-featured { grid-template-columns: 1fr; }
+  .domestic-grid-3 { grid-template-columns: 1fr 1fr; }
+  .domestic-grid-4 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .domestic-grid-3 { grid-template-columns: 1fr; }
+  .domestic-grid-4 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><span class="logo-jolly">JOLLY</span><span class="logo-holidays">HOLIDAYS</span><span class="logo-dot">✈</span></a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About Us</a></li>
+      <li class="dropdown">
+        <a href="international.html" class="nav-link dropdown-toggle">International Tours <svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+        <ul class="dropdown-menu">
+          <li><a href="destination.html?dest=malaysia">🇲🇾 Malaysia</a></li>
+          <li><a href="destination.html?dest=thailand">🇹🇭 Thailand</a></li>
+          <li><a href="destination.html?dest=bali">🇮🇩 Bali</a></li>
+          <li><a href="destination.html?dest=mauritius">🇲🇺 Mauritius</a></li>
+          <li><a href="destination.html?dest=maldives">🇲🇻 Maldives</a></li>
+          <li><a href="destination.html?dest=baku">🇦🇿 Baku</a></li>
+        </ul>
+      </li>
+      <li><a href="domestic.html" class="nav-link active">Domestic Tours</a></li>
+      <li><a href="combo.html" class="nav-link">Combo Packages</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+      <li><a href="contact.html" class="nav-cta">Book Now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-glow"></div>
+  <div class="page-hero-content">
+    <p class="section-label">INCREDIBLE INDIA</p>
+    <h1>DOMESTIC TOURS</h1>
+    <p>From snow-capped peaks to sun-kissed beaches – discover India with us</p>
+  </div>
+</section>
+
+<section class="section" style="background:var(--dark);">
+  <div class="container">
+
+    <!-- Filters -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterTours('all', this)">All Destinations</button>
+      <button class="filter-btn" onclick="filterTours('beach', this)">🏖 Beaches</button>
+      <button class="filter-btn" onclick="filterTours('hills', this)">⛰ Hill Stations</button>
+      <button class="filter-btn" onclick="filterTours('heritage', this)">🏛 Heritage</button>
+      <button class="filter-btn" onclick="filterTours('adventure', this)">🧗 Adventure</button>
+      <button class="filter-btn" onclick="filterTours('spiritual', this)">🙏 Spiritual</button>
+    </div>
+
+    <!-- Featured Row -->
+    <div class="region-label"><h3>Most Popular</h3></div>
+    <div class="domestic-featured">
+      <div class="tour-card featured scroll-reveal" data-cat="beach" onclick="location.href='contact.html'">
+        <div class="tour-img-wrap">
+          <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800&q=80" alt="Goa" loading="lazy">
+          <div class="tour-badge">BESTSELLER</div>
+          <div class="tour-overlay"><a href="contact.html" class="tour-explore-btn">Enquire →</a></div>
+        </div>
+        <div class="tour-info">
+          <h3>🏖 Goa</h3>
+          <p>Sun, sand, churches & vibrant nightlife</p>
+          <div class="package-includes">
+            <span class="incl-tag">✈ Flights</span>
+            <span class="incl-tag">🏨 Hotel</span>
+            <span class="incl-tag">🚌 Transfer</span>
+            <span class="incl-tag">🍳 Breakfast</span>
+          </div>
+          <div class="tour-meta">
+            <span class="tour-price">₹7,990<small>/person</small></span>
+            <span class="tour-nights">3N/4D</span>
+          </div>
+        </div>
+      </div>
+      <div class="tour-card scroll-reveal" data-cat="beach" onclick="location.href='contact.html'">
+        <div class="tour-img-wrap">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="Andaman" loading="lazy">
+          <div class="tour-badge">TRENDING</div>
+          <div class="tour-overlay"><a href="contact.html" class="tour-explore-btn">Enquire →</a></div>
+        </div>
+        <div class="tour-info">
+          <h3>🌊 Andaman</h3>
+          <p>Crystal waters, coral reefs & island bliss</p>
+          <div class="package-includes">
+            <span class="incl-tag">✈ Flights</span>
+            <span class="incl-tag">🏨 Resort</span>
+            <span class="incl-tag">🤿 Snorkelling</span>
+          </div>
+          <div class="tour-meta">
+            <span class="tour-price">₹14,990<small>/person</small></span>
+            <span class="tour-nights">4N/5D</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- South India -->
+    <div class="region-label"><h3>South India</h3></div>
+    <div class="domestic-grid-3">
+      <div class="tour-card scroll-reveal" data-cat="heritage" onclick="location.href='contact.html'">
+        <div class="tour-img-wrap">
+          <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=600&q=80" alt="Kerala" loading="lazy">
+          <div class="tour-overlay"><a href="contact.html" class="tour-explore-btn">Enquire →</a></div>
+        </div>
+        <div class="tour-info">
+          <h3>🌴 Kerala</h3>
+          <p>Backwaters, tea estates & Ayurveda</p>
+          <span class="season-badge">BEST: OCT–MAR</span>
+          <div class="tour-meta">
+            <span class="tour-price">₹9,990<small>/person</small></span>
+            <span class="tour-nights">4N/5D</span>
+          </div>
+        </div>
+      </div>
+      <div class="tour-card scroll-reveal" data-cat="spiritual heritage" onclick="location.href='contact.html'">
+        <div class="tour-img-wrap">
+          <img src="https://images.unsplash.com/photo-1567329785013-a9e08ac0e47f?w=600&q=80" alt="Mysore Coorg" loading="lazy">
+          <div class="tour-overlay"><a href="contact.html" class="tour-explore-btn">Enquire →</a></div>
+        </div>
+        <div class="tour-info">
+          <h3>🏰 Mysore & Coorg</h3>
+          <p>Royal palaces, coffee estates & waterfalls</p>
+          <span class="season-badge">BEST: OCT–FEB</span>
+          <div class="tour-meta">
+            <span class="tour-price">₹6,990<small>/person</small></span>
+            <span class="tour-nights">3N/4D</span>
+          </div>
+        </div>
+      </div>
+      <div class="tour-card scroll-reveal" data-cat="beach" onclick="location.href='contact.html'">
+        <div class="tour-img-wrap">
+          <img src="https://images.unsplash.com/photo-1582610116397-edb72e301ffe?w=600&q=80" alt="Lakshadweep" loading="lazy">
+          <div class="tour-badge">LUXURY</div>
+          <div class="tour-overlay"><a href="contact.html" class="tour-explore-btn">Enquire →</a></div>
+        </div>
+        <div class="tour-info">
+          <h3>🏝 Lakshadweep</h3>
+          <p>Pristine lagoons, untouched island life</p>
+          <span class="season-badge">BEST: NOV–MAY</span>
+          <div class="tour-meta">
+            <span class="tour-price">₹24,990<small>/person</small></span>
+            <span class="tour-nights">4N/5D</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- North India -->
+    <div class="region-label"><h3>North India</h3></div>
+    <div class="domestic-grid-4">
+      <div class="tour-card scroll-reveal" data-cat="hills adventure" onclick="location.href='contact.html'">
+        <div class="tour-img-wrap">
+          <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600&q=80" alt="Manali" loading="lazy">
+          <div class="tour-badge">HOT</div>
+          <div class="tour-overlay"><a href="contact.html" class="tour-explore-btn">Enquire →</a></div>
+        </div>
+        <div class="tour-info">
+          <h3>❄ Manali</h3>
+          <p>Snow, adventure & mountain romance</p>
+          <div class="tour-meta">
+            <span class="tour-price">₹11,990<small>/person</small></span>
+            <span class="tour-nights">5N/6D</span>
+          </div>
+        </div>
+      </div>
+      <div class="tour-card scroll-reveal" data-cat="hills adventure" onclick="location.href='contact.html'">
+        <div class="tour-img-wrap">
+          <img src="https://images.unsplash.com/photo-1610041321327-b794c052db27?w=600&q=80" alt="Kashmir" loading="lazy">
+          <div class="tour-badge">TRENDING</div>
+          <div class="tour-overlay"><a href="contact.html" class="tour-explore-btn">Enquire →</a></div>
+        </div>
+        <div class="tour-info">
+          <h3>🌸 Kashmir</h3>
+          <p>Paradise on earth – Dal Lake & valleys</p>
+          <div class="tour-meta">
+            <span class="tour-price">₹14,990<small>/person</small></span>
+            <span class="tour-nights">5N/6D</span>
+          </div>
+        </div>
+      </div>
+      <div class="tour-card scroll-reveal" data-cat="heritage spiritual" onclick="location.href='contact.html'">
+        <div class="tour-img-wrap">
+          <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=600&q=80" alt="Rajasthan" loading="lazy">
+          <div class="tour-overlay"><a href="contact.html" class="tour-explore-btn">Enquire →</a></div>
+        </div>
+        <div class="tour-info">
+          <h3>🏜 Rajasthan</h3>
+          <p>Forts, deserts & royal heritage</p>
+          <div class="tour-meta">
+            <span class="tour-price">₹12,990<small>/person</small></span>
+            <span class="tour-nights">6N/7D</span>
+          </div>
+        </div>
+      </div>
+      <div class="tour-card scroll-reveal" data-cat="heritage spiritual" onclick="location.href='contact.html'">
+        <div class="tour-img-wrap">
+          <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600&q=80" alt="Agra Delhi" loading="lazy">
+          <div class="tour-overlay"><a href="contact.html" class="tour-explore-btn">Enquire →</a></div>
+        </div>
+        <div class="tour-info">
+          <h3>🕌 Agra & Delhi</h3>
+          <p>Taj Mahal, history & Mughal grandeur</p>
+          <div class="tour-meta">
+            <span class="tour-price">₹8,990<small>/person</small></span>
+            <span class="tour-nights">3N/4D</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- East & NE India -->
+    <div class="region-label"><h3>East & Northeast</h3></div>
+    <div class="domestic-grid-3">
+      <div class="tour-card scroll-reveal" data-cat="hills" onclick="location.href='contact.html'">
+        <div class="tour-img-wrap">
+          <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&q=80" alt="Darjeeling" loading="lazy">
+          <div class="tour-overlay"><a href="contact.html" class="tour-explore-btn">Enquire →</a></div>
+        </div>
+        <div class="tour-info">
+          <h3>🍵 Darjeeling</h3>
+          <p>Tea gardens, toy train & Kanchenjunga</p>
+          <span class="season-badge">BEST: MAR–MAY</span>
+          <div class="tour-meta">
+            <span class="tour-price">₹8,990<small>/person</small></span>
+            <span class="tour-nights">4N/5D</span>
+          </div>
+        </div>
+      </div>
+      <div class="tour-card scroll-reveal" data-cat="adventure hills" onclick="location.href='contact.html'">
+        <div class="tour-img-wrap">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Sikkim" loading="lazy">
+          <div class="tour-overlay"><a href="contact.html" class="tour-explore-btn">Enquire →</a></div>
+        </div>
+        <div class="tour-info">
+          <h3>🏔 Sikkim</h3>
+          <p>Monasteries, glaciers & Himalayan views</p>
+          <span class="season-badge">BEST: MAR–JUN</span>
+          <div class="tour-meta">
+            <span class="tour-price">₹10,990<small>/person</small></span>
+            <span class="tour-nights">5N/6D</span>
+          </div>
+        </div>
+      </div>
+      <div class="tour-card scroll-reveal" data-cat="adventure" onclick="location.href='contact.html'">
+        <div class="tour-img-wrap">
+          <img src="https://images.unsplash.com/photo-1580502304784-8985b7eb7260?w=600&q=80" alt="Meghalaya" loading="lazy">
+          <div class="tour-badge">NEW</div>
+          <div class="tour-overlay"><a href="contact.html" class="tour-explore-btn">Enquire →</a></div>
+        </div>
+        <div class="tour-info">
+          <h3>☁ Meghalaya</h3>
+          <p>Living root bridges & cloud forests</p>
+          <span class="season-badge">BEST: SEP–MAY</span>
+          <div class="tour-meta">
+            <span class="tour-price">₹12,990<small>/person</small></span>
+            <span class="tour-nights">5N/6D</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Strip -->
+    <div class="domestic-cta-strip scroll-reveal">
+      <p class="section-label">CUSTOM PACKAGES</p>
+      <h3>Can't Find Your Dream Destination?</h3>
+      <p>We cover 50+ domestic destinations. Tell us where you want to go and we'll craft a bespoke itinerary.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="contact.html" class="btn-primary">Request Custom Package</a>
+        <a href="https://wa.me/919880946746" class="btn-outline" target="_blank">💬 Chat on WhatsApp</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo"><span class="logo-jolly">JOLLY</span><span class="logo-holidays">HOLIDAYS</span> <span class="logo-dot">✈</span></div>
+      <p>Chennai's most trusted travel company.</p>
+      <div class="footer-socials"><a href="#">📸</a><a href="#">📘</a><a href="#">▶</a><a href="#">💬</a></div>
+    </div>
+    <div class="footer-links-col">
+      <h4>Domestic</h4>
+      <ul>
+        <li><a href="domestic.html">Goa</a></li>
+        <li><a href="domestic.html">Kerala</a></li>
+        <li><a href="domestic.html">Kashmir</a></li>
+        <li><a href="domestic.html">Andaman</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-col">
+      <h4>International</h4>
+      <ul>
+        <li><a href="destination.html?dest=malaysia">Malaysia</a></li>
+        <li><a href="destination.html?dest=bali">Bali</a></li>
+        <li><a href="destination.html?dest=maldives">Maldives</a></li>
+        <li><a href="destination.html?dest=mauritius">Mauritius</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919880946746">+91 9880946746</a></li>
+        <li><a href="tel:+919952009397">+91 9952009397</a></li>
+        <li><a href="mailto:jollyjoyholidays@gmail.com">jollyjoyholidays@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Jolly Holidays. All Rights Reserved. | Chennai, Tamil Nadu</p>
+    <div class="footer-rating">⭐ 4.9/5 · 413+ Google Reviews</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919880946746" class="whatsapp-float" target="_blank">💬</a>
+<script src="main.js"></script>
+<script>
+function filterTours(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tour-card[data-cat]').forEach(card => {
+    if (cat === 'all' || card.dataset.cat.includes(cat)) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
+</body>
+</html>

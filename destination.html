@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destination – Jolly Holidays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-jolly">JOLLY</span><span class="logo-holidays">HOLIDAYS</span>
+      <span class="logo-dot">✈</span>
+    </a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About Us</a></li>
+      <li class="dropdown">
+        <a href="international.html" class="nav-link dropdown-toggle">International Tours <svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+        <ul class="dropdown-menu">
+          <li><a href="destination.html?dest=malaysia">🇲🇾 Malaysia</a></li>
+          <li><a href="destination.html?dest=thailand">🇹🇭 Thailand</a></li>
+          <li><a href="destination.html?dest=bali">🇮🇩 Bali</a></li>
+          <li><a href="destination.html?dest=mauritius">🇲🇺 Mauritius</a></li>
+          <li><a href="destination.html?dest=maldives">🇲🇻 Maldives</a></li>
+          <li><a href="destination.html?dest=baku">🇦🇿 Baku</a></li>
+        </ul>
+      </li>
+      <li><a href="domestic.html" class="nav-link">Domestic Tours</a></li>
+      <li><a href="combo.html" class="nav-link">Combo Packages</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+      <li><a href="contact.html" class="nav-cta">Book Now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- DEST HERO -->
+<section class="dest-hero" id="destHero">
+  <div class="dest-hero-bg" id="destHeroBg"></div>
+  <div class="dest-hero-overlay"></div>
+  <div class="dest-hero-content">
+    <p class="hero-tagline" id="destTagline"></p>
+    <h1 id="destTitle">DESTINATION</h1>
+    <div class="dest-price-tag" id="destPriceTag"></div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;">
+      <a href="contact.html" class="btn-primary">Book This Package</a>
+      <a href="#itinerary" class="btn-outline">View Itinerary</a>
+    </div>
+  </div>
+</section>
+
+<!-- INCLUDES STRIP -->
+<div class="includes-strip">
+  <div class="includes-inner" id="includesStrip"></div>
+</div>
+
+<!-- 3D GALLERY -->
+<section class="section gallery-3d" style="background:var(--dark);">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">MUST-SEE PLACES</p>
+      <h2 class="section-title" id="galleryTitle">Famous Attractions</h2>
+      <p class="section-sub">Hover over each card for an immersive 3D preview</p>
+    </div>
+    <div class="gallery-3d-grid" id="gallery3d"></div>
+  </div>
+</section>
+
+<!-- ITINERARY -->
+<section class="section itinerary" style="background:var(--dark-2);" id="itinerary">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:4rem;align-items:start;">
+      <div>
+        <p class="section-label">YOUR JOURNEY</p>
+        <h2 class="section-title">Day-by-Day Itinerary</h2>
+        <p style="color:var(--text-muted);margin-bottom:2rem;font-size:0.9rem;" id="destDesc"></p>
+        <div style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.3);border-radius:16px;padding:2rem;margin-bottom:1.5rem;">
+          <h3 style="font-family:var(--font-heading);margin-bottom:1rem;">Package Includes</h3>
+          <ul style="display:flex;flex-direction:column;gap:0.5rem;" id="inclList"></ul>
+        </div>
+        <a href="contact.html" class="btn-primary" style="width:100%;justify-content:center;">Enquire Now – Free Quote</a>
+      </div>
+      <div class="itinerary-timeline" id="itineraryList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" style="padding:5rem 0;">
+  <div class="cta-bg" style="background-image: url('https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1600&q=80')"></div>
+  <div class="cta-overlay"></div>
+  <div class="cta-content">
+    <p class="section-label light">READY TO GO?</p>
+    <h2>Book Your Dream Trip Today</h2>
+    <p>Our travel experts are available 7 days a week to help you plan the perfect holiday.</p>
+    <div class="cta-form">
+      <input type="text" placeholder="Your Name" class="cta-input">
+      <input type="tel" placeholder="Phone Number" class="cta-input">
+      <select class="cta-input cta-select">
+        <option value="">Travel Month</option>
+        <option>January</option><option>February</option><option>March</option>
+        <option>April</option><option>May</option><option>June</option>
+        <option>July</option><option>August</option><option>September</option>
+        <option>October</option><option>November</option><option>December</option>
+      </select>
+      <select class="cta-input cta-select">
+        <option value="">No. of Travellers</option>
+        <option>1-2</option><option>3-5</option><option>6-10</option><option>10+</option>
+      </select>
+      <button class="btn-primary cta-submit">Send Enquiry</button>
+    </div>
+    <div class="cta-contact-info">
+      <a href="tel:+919880946746">📞 +91 9880946746</a>
+      <a href="mailto:jollyjoyholidays@gmail.com">✉ jollyjoyholidays@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo"><span class="logo-jolly">JOLLY</span><span class="logo-holidays">HOLIDAYS</span> <span class="logo-dot">✈</span></div>
+      <p>Chennai's most trusted travel company, crafting unforgettable journeys across India and the world.</p>
+      <div class="footer-socials">
+        <a href="#">📸</a><a href="#">📘</a><a href="#">▶</a><a href="#">💬</a>
+      </div>
+    </div>
+    <div class="footer-links-col">
+      <h4>International Tours</h4>
+      <ul>
+        <li><a href="destination.html?dest=malaysia">Malaysia</a></li>
+        <li><a href="destination.html?dest=thailand">Thailand</a></li>
+        <li><a href="destination.html?dest=bali">Bali</a></li>
+        <li><a href="destination.html?dest=mauritius">Mauritius</a></li>
+        <li><a href="destination.html?dest=maldives">Maldives</a></li>
+        <li><a href="destination.html?dest=baku">Baku</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919880946746">+91 9880946746</a></li>
+        <li><a href="tel:+919952009397">+91 9952009397</a></li>
+        <li><a href="mailto:jollyjoyholidays@gmail.com">jollyjoyholidays@gmail.com</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Jolly Holidays. All Rights Reserved.</p>
+    <div class="footer-rating">⭐ 4.9/5 · 413+ Google Reviews</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919880946746" class="whatsapp-float" target="_blank">💬</a>
+
+<style>
+.includes-strip {
+  background: var(--dark-3);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 1.5rem 0;
+  overflow: hidden;
+}
+.includes-inner {
+  max-width: 1300px; margin: 0 auto;
+  padding: 0 2rem;
+  display: flex; gap: 2rem; flex-wrap: wrap;
+}
+.incl-item {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.85rem; color: rgba(255,255,255,0.7);
+  white-space: nowrap;
+}
+.incl-item span:first-child { color: var(--gold); font-size: 1rem; }
+.incl-check { color: #2ecc71; font-size: 0.7rem; }
+.incl-list-item {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.875rem; color: var(--text-muted);
+}
+.incl-list-item::before {
+  content: '✓'; color: var(--gold);
+  font-size: 0.9rem; flex-shrink: 0;
+}
+</style>
+
+<script>
+const DESTINATIONS = {
+  malaysia: {
+    name: 'MALAYSIA',
+    flag: '🇲🇾',
+    tagline: 'Twin Towers · Rainforests · Beaches',
+    price: '₹9,990 / person',
+    nights: '5 Nights / 6 Days',
+    bg: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=1600&q=80',
+    desc: 'Malaysia is a land of extraordinary contrasts — from the iconic Petronas Twin Towers of Kuala Lumpur to the pristine beaches of Langkawi and the ancient rainforests of Borneo. Enjoy vibrant street food, diverse cultures, and world-class shopping.',
+    includes: ['Round-trip Airfare from Chennai', '5 Nights Hotel Stay (4-star)', 'Daily Breakfast', 'Airport-to-Hotel Transfers', 'City Sightseeing Tours', 'Visa Assistance', 'Travel Insurance'],
+    gallery: [
+      { name: 'Petronas Twin Towers', img: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=600&q=80' },
+      { name: 'Batu Caves', img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80' },
+      { name: 'Langkawi Beach', img: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80' },
+      { name: 'Genting Highlands', img: 'https://images.unsplash.com/photo-1477587458883-47145ed31b0c?w=600&q=80' },
+      { name: 'Penang Street Art', img: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80' },
+      { name: 'KL City Centre', img: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80' }
+    ],
+    itinerary: [
+      { day: 'Day 1', title: 'Arrival in Kuala Lumpur', desc: 'Arrive at KLIA, transfer to hotel. Evening welcome dinner and orientation. Check-in to your 4-star hotel in the city centre.' },
+      { day: 'Day 2', title: 'KL City Tour', desc: 'Visit Petronas Twin Towers, KLCC Park, and take the famous SkyBridge. Explore Batu Caves in the afternoon. Evening at Bukit Bintang for shopping.' },
+      { day: 'Day 3', title: 'Genting Highlands', desc: 'Full-day trip to Genting Highlands – enjoy the cool weather, theme parks, and panoramic views. Cable car ride included.' },
+      { day: 'Day 4', title: 'Langkawi Day Trip', desc: 'Flight to Langkawi. Visit Eagle Square, Sky Bridge, and the pristine beaches. Enjoy fresh seafood by the sea. Return to KL.' },
+      { day: 'Day 5', title: 'Shopping & Free Time', desc: 'Morning at Suria KLCC and Pavilion Mall. Afternoon free for personal exploration. Farewell dinner at a rooftop restaurant.' },
+      { day: 'Day 6', title: 'Departure', desc: 'Breakfast at hotel. Transfer to KLIA for your flight back to Chennai with beautiful memories.' }
+    ]
+  },
+  thailand: {
+    name: 'THAILAND',
+    flag: '🇹🇭',
+    tagline: 'Temples · Islands · Street Food Paradise',
+    price: '₹9,990 / person',
+    nights: '5 Nights / 6 Days',
+    bg: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=1600&q=80',
+    desc: 'Thailand enchants every visitor with its ornate temples, pristine islands, vibrant nightlife, and world-famous cuisine. From the hustle of Bangkok to the serenity of Krabi, Thailand is a destination that truly has it all.',
+    includes: ['Round-trip Airfare', '5 Nights Hotel (4-star)', 'Daily Breakfast', 'Transfers', 'Temple Tours', 'Phi Phi Island Excursion', 'Travel Insurance'],
+    gallery: [
+      { name: 'Grand Palace Bangkok', img: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80' },
+      { name: 'Phi Phi Islands', img: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600&q=80' },
+      { name: 'Chiang Mai Temples', img: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80' },
+      { name: 'Phuket Beaches', img: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80' },
+      { name: 'Floating Market', img: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=600&q=80' },
+      { name: 'James Bond Island', img: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80' }
+    ],
+    itinerary: [
+      { day: 'Day 1', title: 'Arrival in Bangkok', desc: 'Arrive at Suvarnabhumi Airport. Check-in to your hotel. Evening stroll at Asiatique The Riverfront.' },
+      { day: 'Day 2', title: 'Bangkok City Tour', desc: 'Visit Grand Palace, Wat Phra Kaew, Wat Arun. Afternoon Chao Phraya river cruise. Evening at Khao San Road.' },
+      { day: 'Day 3', title: 'Floating Market & Safari', desc: 'Morning visit to Damnoen Saduak Floating Market. Afternoon at Safari World – see exotic animals and shows.' },
+      { day: 'Day 4', title: 'Fly to Phuket', desc: 'Morning flight to Phuket. Check-in to beachfront resort. Afternoon at Patong Beach. Sunset dinner by the sea.' },
+      { day: 'Day 5', title: 'Phi Phi Island Day Trip', desc: 'Full-day speedboat tour to Phi Phi Islands – snorkeling, swimming, and stunning sea caves. Return by evening.' },
+      { day: 'Day 6', title: 'Departure', desc: 'Breakfast at resort. Transfer to Phuket International Airport for your return flight to India.' }
+    ]
+  },
+  bali: {
+    name: 'BALI',
+    flag: '🇮🇩',
+    tagline: 'Island of Gods · Culture · Serenity',
+    price: '₹18,990 / person',
+    nights: '6 Nights / 7 Days',
+    bg: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1600&q=80',
+    desc: 'Bali is a spiritual and aesthetic paradise unlike any other. From terraced rice paddies and ancient temples to vibrant arts scenes and some of the world\'s best surf breaks, Bali offers an experience that will change you forever.',
+    includes: ['Round-trip Airfare', '6 Nights Boutique Villa Stay', 'Daily Breakfast', 'All Transfers', 'Temple & Cultural Tours', 'Ubud Rice Terrace Visit', 'Travel Insurance'],
+    gallery: [
+      { name: 'Tanah Lot Temple', img: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80' },
+      { name: 'Ubud Rice Terraces', img: 'https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?w=600&q=80' },
+      { name: 'Seminyak Beach', img: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=600&q=80' },
+      { name: 'Uluwatu Cliff Temple', img: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80' },
+      { name: 'Tegalalang Terrace', img: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80' },
+      { name: 'Bali Swing', img: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80' }
+    ],
+    itinerary: [
+      { day: 'Day 1', title: 'Arrival in Bali', desc: 'Arrive at Ngurah Rai Airport, Denpasar. Transfer to your boutique villa. Welcome Balinese spa treatment. Sunset dinner at Seminyak.' },
+      { day: 'Day 2', title: 'Ubud Exploration', desc: 'Visit Tegalalang Rice Terrace, Sacred Monkey Forest, Ubud Royal Palace, and traditional art markets. Kecak dance performance at sunset.' },
+      { day: 'Day 3', title: 'Temple Trail', desc: 'Visit Tanah Lot sea temple, Ulun Danu Beratan on the lake, and Jatiluwih UNESCO rice terraces. Spectacular sunset views.' },
+      { day: 'Day 4', title: 'Adventure Day', desc: 'White water rafting on the Ayung River. Afternoon visit to the famous Bali Swing over the jungle. Balinese cooking class in evening.' },
+      { day: 'Day 5', title: 'Uluwatu & Kuta', desc: 'Morning at Uluwatu Cliff Temple – watch Kecak fire dance at sunset. Afternoon at Kuta Beach for surfing or relaxation.' },
+      { day: 'Day 6', title: 'Nusa Penida Day Trip', desc: 'Speedboat to Nusa Penida. Visit Kelingking Beach (T-Rex cliff), Angel Billabong, and Broken Beach – some of Indonesia\'s most dramatic scenery.' },
+      { day: 'Day 7', title: 'Departure', desc: 'Leisurely breakfast at your villa. Last-minute shopping at Seminyak. Transfer to airport for your return flight.' }
+    ]
+  },
+  mauritius: {
+    name: 'MAURITIUS',
+    flag: '🇲🇺',
+    tagline: 'Turquoise Lagoons · Luxury · Paradise',
+    price: '₹19,997 / person',
+    nights: '6 Nights / 7 Days',
+    bg: 'https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?w=1600&q=80',
+    desc: 'Mauritius is an African island nation with an extraordinary beauty – pristine beaches with turquoise waters, coral reefs teeming with marine life, and lush mountains. A true tropical paradise for honeymooners and families alike.',
+    includes: ['Round-trip Airfare', '6 Nights Beachfront Resort', 'Daily Breakfast & Dinner', 'All Transfers', 'Island Tour', 'Catamaran Cruise', 'Travel Insurance'],
+    gallery: [
+      { name: 'Blue Bay Beach', img: 'https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?w=600&q=80' },
+      { name: 'Le Morne Mountain', img: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80' },
+      { name: 'Chamarel Coloured Earths', img: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80' },
+      { name: 'Ile aux Cerfs', img: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600&q=80' },
+      { name: 'Black River Gorges', img: 'https://images.unsplash.com/photo-1477587458883-47145ed31b0c?w=600&q=80' },
+      { name: 'Grand Baie', img: 'https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?w=600&q=80' }
+    ],
+    itinerary: [
+      { day: 'Day 1', title: 'Arrival in Mauritius', desc: 'Arrive at SSR International Airport. Transfer to beachfront resort. Evening welcome cocktail by the ocean.' },
+      { day: 'Day 2', title: 'North Island Tour', desc: 'Visit Cap Malheureux, Pamplemousses Botanical Garden, and Port Louis Caudan Waterfront. Evening free at Grand Baie.' },
+      { day: 'Day 3', title: 'Catamaran Cruise', desc: 'Full-day catamaran cruise to Ile aux Cerfs – snorkeling, dolphin watching, and a BBQ lunch on the sea.' },
+      { day: 'Day 4', title: 'South Island & Chamarel', desc: 'Visit the Seven Coloured Earths of Chamarel, Chamarel Waterfall, Black River Gorges, and Le Morne Peninsula.' },
+      { day: 'Day 5', title: 'Beach & Spa Day', desc: 'Relaxing day at the resort\'s private beach. Couple\'s spa treatment. Optional water sports – jet skiing, windsurfing.' },
+      { day: 'Day 6', title: 'East Coast Exploration', desc: 'Visit Blue Bay Marine Park for snorkeling. Mahebourg Waterfront market. Sunset dinner cruise.' },
+      { day: 'Day 7', title: 'Departure', desc: 'Leisure morning at the resort. Transfer to airport for return flight. Au revoir, paradise!' }
+    ]
+  },
+  maldives: {
+    name: 'MALDIVES',
+    flag: '🇲🇻',
+    tagline: 'Overwater Villas · Crystal Lagoons · Bliss',
+    price: '₹19,997 / person',
+    nights: '5 Nights / 6 Days',
+    bg: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1600&q=80',
+    desc: 'The Maldives is the ultimate luxury escape – a necklace of 1,200 coral islands in the Indian Ocean. Overwater bungalows, the clearest water on earth, kaleidoscopic coral reefs, and absolute silence make this a once-in-a-lifetime destination.',
+    includes: ['Round-trip Airfare + Speedboat', '5 Nights Water Villa Stay', 'All-Inclusive Meals', 'Snorkeling Equipment', 'Sunset Cruise', 'Dolphin Watching', 'Travel Insurance'],
+    gallery: [
+      { name: 'Overwater Bungalows', img: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600&q=80' },
+      { name: 'Crystal Clear Lagoon', img: 'https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?w=600&q=80' },
+      { name: 'Coral Reef Snorkeling', img: 'https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?w=600&q=80' },
+      { name: 'Sunset Over Atolls', img: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80' },
+      { name: 'Underwater Restaurant', img: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80' },
+      { name: 'Private Beach', img: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=600&q=80' }
+    ],
+    itinerary: [
+      { day: 'Day 1', title: 'Arrival – Male & Transfer', desc: 'Arrive at Velana International Airport, Malé. Speedboat transfer to your resort island. Check-in to overwater villa. Welcome dinner at the jetty.' },
+      { day: 'Day 2', title: 'Reef Snorkeling', desc: 'Morning guided snorkeling at the house reef – turtles, manta rays, and tropical fish. Afternoon at leisure in your private pool.' },
+      { day: 'Day 3', title: 'Sandbank Picnic', desc: 'Private speedboat to a secluded sandbank. Champagne picnic setup. Dolphin watching on the return trip at sunset.' },
+      { day: 'Day 4', title: 'Dive & Spa', desc: 'Morning introductory scuba dive. Afternoon couples\' spa treatment with ocean views. Private beach BBQ dinner under the stars.' },
+      { day: 'Day 5', title: 'Malé City & Bioluminescence', desc: 'Half-day trip to Malé – Grand Friday Mosque, fish market. Return for a bioluminescence beach night experience.' },
+      { day: 'Day 6', title: 'Departure', desc: 'Final morning swim. Checkout and speedboat to Malé airport. Fly home with the Maldives forever in your heart.' }
+    ]
+  },
+  baku: {
+    name: 'BAKU',
+    flag: '🇦🇿',
+    tagline: 'Ancient City · Modern Wonders · Caucasus Gem',
+    price: '₹22,997 / person',
+    nights: '5 Nights / 6 Days',
+    bg: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80',
+    desc: 'Baku, the "City of Winds," is a mesmerizing blend of ancient history and futuristic architecture. The flame towers light up the Caspian skyline while the medieval Old City hides centuries of stories. Azerbaijan\'s capital is one of the world\'s most underrated gems.',
+    includes: ['Round-trip Airfare', '5 Nights Hotel Stay (4-star)', 'Daily Breakfast', 'All Transfers', 'City & Old City Tours', 'Gobustan Tour', 'Travel Insurance'],
+    gallery: [
+      { name: 'Flame Towers', img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80' },
+      { name: 'Old City (Icheri Sheher)', img: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=600&q=80' },
+      { name: 'Caspian Sea Boulevard', img: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80' },
+      { name: 'Heydar Aliyev Centre', img: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80' },
+      { name: 'Gobustan Rock Art', img: 'https://images.unsplash.com/photo-1477587458883-47145ed31b0c?w=600&q=80' },
+      { name: 'Palace of the Shirvanshahs', img: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80' }
+    ],
+    itinerary: [
+      { day: 'Day 1', title: 'Arrival in Baku', desc: 'Arrive at Heydar Aliyev International Airport. Check-in to hotel. Evening stroll along the Baku Boulevard on the Caspian Sea.' },
+      { day: 'Day 2', title: 'Modern Baku', desc: 'Visit the iconic Flame Towers, Heydar Aliyev Centre, Carpet Museum. Evening at the famous Fountain Square.' },
+      { day: 'Day 3', title: 'Old City Tour', desc: 'Explore Icheri Sheher (UNESCO World Heritage) – Palace of the Shirvanshahs, Maiden Tower, ancient mosques, and caravan serais.' },
+      { day: 'Day 4', title: 'Gobustan & Mud Volcanoes', desc: 'Day trip to Gobustan National Park – ancient rock art, mud volcanoes, and the Roman Legionnaire inscription. Absheron Peninsula tour.' },
+      { day: 'Day 5', title: 'Shopping & Panorama', desc: 'Morning at the Uphill Park for panoramic city views. Afternoon at Port Baku Mall. Farewell dinner at a traditional Azerbaijani restaurant.' },
+      { day: 'Day 6', title: 'Departure', desc: 'Breakfast at hotel. Last look at the Caspian Sea. Transfer to airport for your return flight.' }
+    ]
+  }
+};
+
+// Load destination data
+const params = new URLSearchParams(window.location.search);
+const dest = params.get('dest') || 'malaysia';
+const data = DESTINATIONS[dest] || DESTINATIONS['malaysia'];
+
+// Set hero
+document.getElementById('destHeroBg').style.backgroundImage = `url('${data.bg}')`;
+document.getElementById('destTitle').textContent = data.name;
+document.getElementById('destTagline').innerHTML = `${data.flag} ${data.tagline}`;
+document.getElementById('destPriceTag').innerHTML = `<span>Starting from</span> <strong>${data.price}</strong> &nbsp;·&nbsp; ${data.nights}`;
+document.title = `${data.name} Tour – Jolly Holidays`;
+
+// Includes strip
+const inclItems = [
+  '✈ Airfare Included', '🏨 Hotel Stay', '🍳 Breakfast', '🚌 Transfers', '🗺 Sightseeing', '📋 Visa Help', '🛡 Insurance'
+];
+document.getElementById('includesStrip').innerHTML = inclItems.map(i => {
+  const [icon, ...text] = i.split(' ');
+  return `<div class="incl-item"><span>${icon}</span><span>${text.join(' ')}</span> <span class="incl-check">✓</span></div>`;
+}).join('');
+
+// Gallery
+document.getElementById('galleryTitle').textContent = `Explore ${data.name.charAt(0) + data.name.slice(1).toLowerCase()}`;
+document.getElementById('gallery3d').innerHTML = data.gallery.map(g =>
+  `<div class="gallery-3d-card scroll-reveal">
+    <img src="${g.img}" alt="${g.name}" loading="lazy">
+    <div class="gallery-3d-label">${g.name}</div>
+  </div>`
+).join('');
+
+// Itinerary
+document.getElementById('destDesc').textContent = data.desc;
+document.getElementById('inclList').innerHTML = data.includes.map(i =>
+  `<li class="incl-list-item">${i}</li>`
+).join('');
+document.getElementById('itineraryList').innerHTML = data.itinerary.map(d =>
+  `<div class="itinerary-day scroll-reveal">
+    <div class="day-num">${d.day}</div>
+    <div class="day-title">${d.title}</div>
+    <div class="day-desc">${d.desc}</div>
+  </div>`
+).join('');
+</script>
+<script src="main.js"></script>
+</body>
+</html>

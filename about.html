@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us – Jolly Holidays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.about-img-mosaic {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  position: relative;
+}
+.about-img-mosaic img { border-radius: 16px; height: 220px; object-fit: cover; }
+.about-img-mosaic .img-large { grid-column: 1 / -1; height: 300px; }
+.about-badge {
+  position: absolute; bottom: -1rem; right: -1rem;
+  background: var(--gold); color: var(--dark);
+  border-radius: 16px; padding: 1.25rem 1.5rem;
+  text-align: center; font-weight: 700;
+  box-shadow: 0 20px 40px rgba(201,168,76,0.4);
+}
+.about-badge strong { display: block; font-family: var(--font-display); font-size: 2rem; }
+.about-content h2 { font-family: var(--font-heading); font-size: 2.5rem; margin-bottom: 1.5rem; line-height: 1.2; }
+.about-content p { color: var(--text-muted); margin-bottom: 1.25rem; font-size: 0.95rem; line-height: 1.8; }
+.values-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 2rem 0; }
+.value-item {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px; padding: 1.25rem;
+  transition: all 0.3s ease;
+}
+.value-item:hover { border-color: rgba(201,168,76,0.3); background: rgba(201,168,76,0.05); }
+.value-item span { font-size: 1.5rem; display: block; margin-bottom: 0.5rem; }
+.value-item h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.25rem; }
+.value-item p { font-size: 0.8rem; margin: 0; }
+.team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.team-card {
+  background: var(--dark-3); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px; overflow: hidden; text-align: center;
+  transition: all 0.3s ease;
+}
+.team-card:hover { transform: translateY(-8px); border-color: rgba(201,168,76,0.3); }
+.team-img { height: 250px; overflow: hidden; }
+.team-img img { transition: transform 0.5s ease; }
+.team-card:hover .team-img img { transform: scale(1.08); }
+.team-info { padding: 1.5rem; }
+.team-info h3 { font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 0.2rem; }
+.team-info p { font-size: 0.8rem; color: var(--gold); font-weight: 600; }
+@media (max-width: 768px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr 1fr; }
+  .values-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><span class="logo-jolly">JOLLY</span><span class="logo-holidays">HOLIDAYS</span><span class="logo-dot">✈</span></a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link active">About Us</a></li>
+      <li class="dropdown">
+        <a href="international.html" class="nav-link dropdown-toggle">International Tours <svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+        <ul class="dropdown-menu">
+          <li><a href="destination.html?dest=malaysia">🇲🇾 Malaysia</a></li>
+          <li><a href="destination.html?dest=thailand">🇹🇭 Thailand</a></li>
+          <li><a href="destination.html?dest=bali">🇮🇩 Bali</a></li>
+          <li><a href="destination.html?dest=mauritius">🇲🇺 Mauritius</a></li>
+          <li><a href="destination.html?dest=maldives">🇲🇻 Maldives</a></li>
+          <li><a href="destination.html?dest=baku">🇦🇿 Baku</a></li>
+        </ul>
+      </li>
+      <li><a href="domestic.html" class="nav-link">Domestic Tours</a></li>
+      <li><a href="combo.html" class="nav-link">Combo Packages</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+      <li><a href="contact.html" class="nav-cta">Book Now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-glow"></div>
+  <div class="page-hero-content">
+    <p class="section-label">OUR STORY</p>
+    <h1>ABOUT US</h1>
+    <p>Chennai's most trusted travel company since 2020</p>
+  </div>
+</section>
+
+<section class="section" style="background:var(--dark);">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-mosaic scroll-reveal">
+        <img class="img-large" src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=800&q=80" alt="Japan" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&q=80" alt="Bali" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=400&q=80" alt="Malaysia" loading="lazy">
+        <div class="about-badge">
+          <strong>413+</strong>
+          Google Reviews
+        </div>
+      </div>
+      <div class="about-content scroll-reveal">
+        <p class="section-label">WHO WE ARE</p>
+        <h2>Making Travel Joyful Since 2020</h2>
+        <p>Jolly Holidays was born from a simple belief: that travel should be joyful, affordable, and unforgettable. Based in Chennai, we started with a passion for exploring the world and sharing that joy with our customers.</p>
+        <p>What began as a small dream has grown into one of Tamil Nadu's most trusted travel companies – with over 500 tours completed, 413+ glowing Google reviews, and partnerships with leading airlines and hotels across the globe.</p>
+        <p>From the temples of Malaysia to the overwater villas of Maldives, from the backwaters of Kerala to the snow peaks of Manali – we craft each journey with love, care, and meticulous attention to detail.</p>
+        <div class="values-grid">
+          <div class="value-item"><span>🤝</span><h4>Trust</h4><p>413+ verified 5-star reviews from real travellers</p></div>
+          <div class="value-item"><span>💰</span><h4>Value</h4><p>Best prices guaranteed with zero hidden charges</p></div>
+          <div class="value-item"><span>✈</span><h4>Experience</h4><p>5+ years & 500+ trips across 25+ destinations</p></div>
+          <div class="value-item"><span>🎯</span><h4>Customised</h4><p>Every itinerary tailored to your exact preferences</p></div>
+        </div>
+        <a href="contact.html" class="btn-primary">Plan Your Trip With Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--dark-2);">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">THE NUMBERS</p>
+      <h2 class="section-title">Our Journey in Numbers</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center;">
+      <div class="why-card"><div class="why-icon">✈</div><div class="stat-num">500+</div><p>Tours Completed</p></div>
+      <div class="why-card"><div class="why-icon">😊</div><div class="stat-num">1000+</div><p>Happy Travellers</p></div>
+      <div class="why-card"><div class="why-icon">🌍</div><div class="stat-num">25+</div><p>Destinations</p></div>
+      <div class="why-card"><div class="why-icon">⭐</div><div class="stat-num">413+</div><p>Google Reviews</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo"><span class="logo-jolly">JOLLY</span><span class="logo-holidays">HOLIDAYS</span> <span class="logo-dot">✈</span></div>
+      <p>Chennai's most trusted travel company.</p>
+      <div class="footer-socials"><a href="#">📸</a><a href="#">📘</a><a href="#">▶</a><a href="#">💬</a></div>
+    </div>
+    <div class="footer-links-col">
+      <h4>International</h4>
+      <ul>
+        <li><a href="destination.html?dest=malaysia">Malaysia</a></li>
+        <li><a href="destination.html?dest=bali">Bali</a></li>
+        <li><a href="destination.html?dest=maldives">Maldives</a></li>
+        <li><a href="destination.html?dest=mauritius">Mauritius</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919880946746">+91 9880946746</a></li>
+        <li><a href="tel:+919952009397">+91 9952009397</a></li>
+        <li><a href="mailto:jollyjoyholidays@gmail.com">jollyjoyholidays@gmail.com</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Jolly Holidays. All Rights Reserved.</p>
+    <div class="footer-rating">⭐ 4.9/5 · 413+ Google Reviews</div>
+  </div>
+</footer>
+<a href="https://wa.me/919880946746" class="whatsapp-float" target="_blank">💬</a>
+<script src="main.js"></script>
+</body>
+</html>

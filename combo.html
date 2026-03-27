@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combo Packages – Jolly Holidays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.combo-hero-strip {
+  background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04));
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 20px; padding: 2rem 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 2rem; margin-bottom: 4rem; flex-wrap: wrap;
+}
+.combo-hero-strip h3 { font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 0.4rem; }
+.combo-hero-strip p { color: var(--text-muted); font-size: 0.9rem; }
+.combo-savings { display: flex; gap: 2rem; }
+.saving-stat { text-align: center; }
+.saving-stat strong { display: block; font-family: var(--font-display); font-size: 2rem; color: var(--gold); }
+.saving-stat span { font-size: 0.75rem; color: var(--text-muted); }
+
+.combo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+.combo-card {
+  background: var(--dark-3);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px; overflow: hidden;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.combo-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(201,168,76,0.4);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.4), 0 0 40px rgba(201,168,76,0.1);
+}
+.combo-card.featured {
+  border-color: rgba(201,168,76,0.3);
+  background: linear-gradient(135deg, rgba(201,168,76,0.06), var(--dark-3));
+}
+.combo-img-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  height: 200px; position: relative;
+}
+.combo-img-row img { height: 200px; }
+.combo-img-row .combo-img-divider {
+  position: absolute; top: 0; bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 36px; height: 36px; margin: auto;
+  background: var(--dark-3);
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; z-index: 2;
+}
+.combo-body { padding: 1.75rem; }
+.combo-flags { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; }
+.combo-flags span { font-size: 1.5rem; }
+.combo-flags .plus { color: var(--gold); font-weight: 700; font-size: 1rem; }
+.combo-card h3 { font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 0.4rem; }
+.combo-card p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.6; }
+.combo-highlights {
+  display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem;
+}
+.combo-tag {
+  font-size: 0.72rem; padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  background: rgba(201,168,76,0.1);
+  color: var(--gold-light);
+  border: 1px solid rgba(201,168,76,0.2);
+  font-weight: 500;
+}
+.combo-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 1.75rem 1.75rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.combo-price-wrap { }
+.combo-original { font-size: 0.8rem; color: var(--text-muted); text-decoration: line-through; }
+.combo-price { font-family: var(--font-display); font-size: 1.8rem; color: var(--gold); line-height: 1; }
+.combo-price small { font-family: var(--font-body); font-size: 0.75rem; color: var(--text-muted); }
+.combo-nights { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem; }
+.combo-save-badge {
+  background: #2ecc71; color: var(--dark);
+  font-size: 0.75rem; font-weight: 800;
+  padding: 0.3rem 0.8rem; border-radius: 50px;
+}
+.combo-featured-badge {
+  background: var(--gold); color: var(--dark);
+  font-size: 0.7rem; font-weight: 800;
+  padding: 0.25rem 0.75rem; border-radius: 4px;
+  letter-spacing: 1px;
+  position: absolute; top: 1rem; left: 1rem; z-index: 3;
+}
+
+/* How it works section */
+.how-it-works {
+  background: var(--dark-2);
+  border-radius: 24px; padding: 3rem;
+  margin: 4rem 0;
+}
+.how-steps {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+  margin-top: 2rem; position: relative;
+}
+.how-steps::before {
+  content: '';
+  position: absolute; top: 2.5rem; left: 15%; right: 15%;
+  height: 1px; background: rgba(201,168,76,0.2);
+}
+.how-step { text-align: center; }
+.step-num {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: rgba(201,168,76,0.1);
+  border: 1.5px solid rgba(201,168,76,0.4);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1rem;
+  font-family: var(--font-display); font-size: 1.4rem; color: var(--gold);
+}
+.how-step h4 { font-size: 0.95rem; margin-bottom: 0.4rem; }
+.how-step p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+
+/* Testimonial mini */
+.combo-testi {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px; padding: 1.5rem; margin-bottom: 1rem;
+}
+.combo-testi .stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 0.5rem; }
+.combo-testi p { font-size: 0.875rem; color: var(--text-body); line-height: 1.7; font-style: italic; margin-bottom: 0.75rem; }
+.combo-testi-name { font-size: 0.8rem; font-weight: 700; }
+.combo-testi-dest { font-size: 0.75rem; color: var(--gold); }
+
+@media (max-width: 900px) {
+  .combo-grid { grid-template-columns: 1fr; }
+  .how-steps { grid-template-columns: repeat(2, 1fr); }
+  .how-steps::before { display: none; }
+  .combo-hero-strip { flex-direction: column; text-align: center; }
+  .combo-savings { justify-content: center; }
+}
+@media (max-width: 480px) {
+  .how-steps { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><span class="logo-jolly">JOLLY</span><span class="logo-holidays">HOLIDAYS</span><span class="logo-dot">✈</span></a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About Us</a></li>
+      <li class="dropdown">
+        <a href="international.html" class="nav-link dropdown-toggle">International Tours <svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+        <ul class="dropdown-menu">
+          <li><a href="destination.html?dest=malaysia">🇲🇾 Malaysia</a></li>
+          <li><a href="destination.html?dest=thailand">🇹🇭 Thailand</a></li>
+          <li><a href="destination.html?dest=bali">🇮🇩 Bali</a></li>
+          <li><a href="destination.html?dest=mauritius">🇲🇺 Mauritius</a></li>
+          <li><a href="destination.html?dest=maldives">🇲🇻 Maldives</a></li>
+          <li><a href="destination.html?dest=baku">🇦🇿 Baku</a></li>
+        </ul>
+      </li>
+      <li><a href="domestic.html" class="nav-link">Domestic Tours</a></li>
+      <li><a href="combo.html" class="nav-link active">Combo Packages</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+      <li><a href="contact.html" class="nav-cta">Book Now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-glow"></div>
+  <div class="page-hero-content">
+    <p class="section-label">DOUBLE THE FUN</p>
+    <h1>COMBO PACKAGES</h1>
+    <p>Two destinations, one unforgettable journey – at unbeatable prices</p>
+  </div>
+</section>
+
+<section class="section" style="background:var(--dark);">
+  <div class="container">
+
+    <!-- Savings strip -->
+    <div class="combo-hero-strip scroll-reveal">
+      <div>
+        <h3>Why Book a Combo Package?</h3>
+        <p>Bundle two destinations together and save up to 30% compared to booking separately. More countries, less cost.</p>
+      </div>
+      <div class="combo-savings">
+        <div class="saving-stat"><strong>30%</strong><span>Average Savings</span></div>
+        <div class="saving-stat"><strong>50+</strong><span>Combos Available</span></div>
+        <div class="saving-stat"><strong>1000+</strong><span>Happy Travellers</span></div>
+      </div>
+    </div>
+
+    <!-- Combo Cards -->
+    <div class="section-header" style="margin-bottom:2rem;">
+      <p class="section-label">OUR COMBO PACKAGES</p>
+      <h2 class="section-title">Best Value Combinations</h2>
+    </div>
+
+    <div class="combo-grid">
+
+      <!-- Malaysia + Thailand -->
+      <div class="combo-card featured scroll-reveal" onclick="location.href='contact.html'" style="position:relative;">
+        <span class="combo-featured-badge">⭐ MOST POPULAR</span>
+        <div class="combo-img-row">
+          <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=400&q=80" alt="Malaysia">
+          <div class="combo-img-divider">✈</div>
+          <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=400&q=80" alt="Thailand">
+        </div>
+        <div class="combo-body">
+          <div class="combo-flags"><span>🇲🇾</span><span class="plus">+</span><span>🇹🇭</span></div>
+          <h3>Malaysia + Thailand</h3>
+          <p>Twin towers & Petronas in KL, then golden temples and turquoise islands of Thailand. The perfect Southeast Asia double.</p>
+          <div class="combo-highlights">
+            <span class="combo-tag">KL City Tour</span>
+            <span class="combo-tag">Genting Highlands</span>
+            <span class="combo-tag">Bangkok Temple</span>
+            <span class="combo-tag">Pattaya Beach</span>
+            <span class="combo-tag">Coral Island</span>
+            <span class="combo-tag">✈ Flights Incl.</span>
+          </div>
+        </div>
+        <div class="combo-footer">
+          <div class="combo-price-wrap">
+            <div class="combo-original">₹26,990</div>
+            <div class="combo-price">₹18,990 <small>/person</small></div>
+            <div class="combo-nights">9N/10D · Min. 2 pax</div>
+          </div>
+          <div>
+            <div class="combo-save-badge">SAVE 30%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bali + Singapore -->
+      <div class="combo-card scroll-reveal" onclick="location.href='contact.html'" style="position:relative;">
+        <div class="combo-img-row">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&q=80" alt="Bali">
+          <div class="combo-img-divider">✈</div>
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80" alt="Singapore">
+        </div>
+        <div class="combo-body">
+          <div class="combo-flags"><span>🇮🇩</span><span class="plus">+</span><span>🇸🇬</span></div>
+          <h3>Bali + Singapore</h3>
+          <p>Begin with Bali's spiritual serenity and terraced rice fields, then jet to futuristic Singapore for shopping and Gardens by the Bay.</p>
+          <div class="combo-highlights">
+            <span class="combo-tag">Ubud Rice Terraces</span>
+            <span class="combo-tag">Tanah Lot Temple</span>
+            <span class="combo-tag">Sentosa Island</span>
+            <span class="combo-tag">Gardens by the Bay</span>
+            <span class="combo-tag">✈ Flights Incl.</span>
+          </div>
+        </div>
+        <div class="combo-footer">
+          <div class="combo-price-wrap">
+            <div class="combo-original">₹38,990</div>
+            <div class="combo-price">₹28,990 <small>/person</small></div>
+            <div class="combo-nights">8N/9D · Min. 2 pax</div>
+          </div>
+          <div><div class="combo-save-badge">SAVE 26%</div></div>
+        </div>
+      </div>
+
+      <!-- Maldives + Sri Lanka -->
+      <div class="combo-card scroll-reveal" onclick="location.href='contact.html'" style="position:relative;">
+        <div class="combo-img-row">
+          <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=400&q=80" alt="Maldives">
+          <div class="combo-img-divider">✈</div>
+          <img src="https://images.unsplash.com/photo-1516815231560-8f41ec531527?w=400&q=80" alt="Sri Lanka">
+        </div>
+        <div class="combo-body">
+          <div class="combo-flags"><span>🇲🇻</span><span class="plus">+</span><span>🇱🇰</span></div>
+          <h3>Maldives + Sri Lanka</h3>
+          <p>Overwater villa luxury in the Maldives, then ancient temples, tea hills and whale watching in gorgeous Sri Lanka.</p>
+          <div class="combo-highlights">
+            <span class="combo-tag">Overwater Villa</span>
+            <span class="combo-tag">Snorkelling</span>
+            <span class="combo-tag">Sigiriya Rock</span>
+            <span class="combo-tag">Kandy Temple</span>
+            <span class="combo-tag">Tea Plantation</span>
+          </div>
+        </div>
+        <div class="combo-footer">
+          <div class="combo-price-wrap">
+            <div class="combo-original">₹52,990</div>
+            <div class="combo-price">₹39,990 <small>/person</small></div>
+            <div class="combo-nights">9N/10D · Min. 2 pax</div>
+          </div>
+          <div><div class="combo-save-badge">SAVE 25%</div></div>
+        </div>
+      </div>
+
+      <!-- Dubai + Baku -->
+      <div class="combo-card scroll-reveal" onclick="location.href='contact.html'" style="position:relative;">
+        <div class="combo-img-row">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&q=80" alt="Dubai">
+          <div class="combo-img-divider">✈</div>
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Baku">
+        </div>
+        <div class="combo-body">
+          <div class="combo-flags"><span>🇦🇪</span><span class="plus">+</span><span>🇦🇿</span></div>
+          <h3>Dubai + Baku</h3>
+          <p>From Dubai's glittering skyline and desert safaris, venture to Baku's stunning flame towers and ancient Silk Road city center.</p>
+          <div class="combo-highlights">
+            <span class="combo-tag">Burj Khalifa</span>
+            <span class="combo-tag">Desert Safari</span>
+            <span class="combo-tag">Old City Baku</span>
+            <span class="combo-tag">Flame Towers</span>
+            <span class="combo-tag">✈ Flights Incl.</span>
+          </div>
+        </div>
+        <div class="combo-footer">
+          <div class="combo-price-wrap">
+            <div class="combo-original">₹58,990</div>
+            <div class="combo-price">₹44,990 <small>/person</small></div>
+            <div class="combo-nights">9N/10D · Min. 2 pax</div>
+          </div>
+          <div><div class="combo-save-badge">SAVE 24%</div></div>
+        </div>
+      </div>
+
+      <!-- Kerala + Maldives -->
+      <div class="combo-card scroll-reveal" onclick="location.href='contact.html'" style="position:relative;">
+        <span style="position:absolute;top:1rem;left:1rem;z-index:3;background:#FF6B35;color:#fff;font-size:0.7rem;font-weight:800;padding:0.25rem 0.75rem;border-radius:4px;letter-spacing:1px;">🔥 NEW</span>
+        <div class="combo-img-row">
+          <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=400&q=80" alt="Kerala">
+          <div class="combo-img-divider">✈</div>
+          <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=400&q=80" alt="Maldives">
+        </div>
+        <div class="combo-body">
+          <div class="combo-flags"><span>🇮🇳</span><span class="plus">+</span><span>🇲🇻</span></div>
+          <h3>Kerala + Maldives</h3>
+          <p>Float through Kerala's emerald backwaters on a houseboat, then escape to Maldives for private beach overwater bliss.</p>
+          <div class="combo-highlights">
+            <span class="combo-tag">Alleppey Houseboat</span>
+            <span class="combo-tag">Munnar Tea Hills</span>
+            <span class="combo-tag">Overwater Villa</span>
+            <span class="combo-tag">House Reef Snorkel</span>
+          </div>
+        </div>
+        <div class="combo-footer">
+          <div class="combo-price-wrap">
+            <div class="combo-original">₹44,990</div>
+            <div class="combo-price">₹34,990 <small>/person</small></div>
+            <div class="combo-nights">8N/9D · Min. 2 pax</div>
+          </div>
+          <div><div class="combo-save-badge">SAVE 22%</div></div>
+        </div>
+      </div>
+
+      <!-- Mauritius + Reunion -->
+      <div class="combo-card scroll-reveal" onclick="location.href='contact.html'" style="position:relative;">
+        <div class="combo-img-row">
+          <img src="https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?w=400&q=80" alt="Mauritius">
+          <div class="combo-img-divider">✈</div>
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80" alt="Reunion">
+        </div>
+        <div class="combo-body">
+          <div class="combo-flags"><span>🇲🇺</span><span class="plus">+</span><span>🇷🇪</span></div>
+          <h3>Mauritius + Réunion</h3>
+          <p>Pair Mauritius' luxury lagoons with Réunion's dramatic volcanic peaks and cirques. Indian Ocean at its most spectacular.</p>
+          <div class="combo-highlights">
+            <span class="combo-tag">Seven Coloured Earth</span>
+            <span class="combo-tag">Ile Aux Cerfs</span>
+            <span class="combo-tag">Piton de la Fournaise</span>
+            <span class="combo-tag">Cirque de Cilaos</span>
+          </div>
+        </div>
+        <div class="combo-footer">
+          <div class="combo-price-wrap">
+            <div class="combo-original">₹68,990</div>
+            <div class="combo-price">₹54,990 <small>/person</small></div>
+            <div class="combo-nights">10N/11D · Min. 2 pax</div>
+          </div>
+          <div><div class="combo-save-badge">SAVE 20%</div></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- How it works -->
+    <div class="how-it-works scroll-reveal">
+      <div class="section-header" style="margin-bottom:0;">
+        <p class="section-label">THE PROCESS</p>
+        <h2 class="section-title">How Combo Booking Works</h2>
+      </div>
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="step-num">1</div>
+          <h4>Choose Your Combo</h4>
+          <p>Pick from our curated pairings or tell us your dream destinations.</p>
+        </div>
+        <div class="how-step">
+          <div class="step-num">2</div>
+          <h4>Get Custom Quote</h4>
+          <p>We'll send you a detailed itinerary with exact pricing within 2 hours.</p>
+        </div>
+        <div class="how-step">
+          <div class="step-num">3</div>
+          <h4>Confirm & Pay</h4>
+          <p>Book with just 25% advance. Balance payable 30 days before departure.</p>
+        </div>
+        <div class="how-step">
+          <div class="step-num">4</div>
+          <h4>Travel & Enjoy</h4>
+          <p>Sit back while we handle flights, hotels, transfers and activities.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- What's typically included -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin:4rem 0;align-items:start;">
+      <div class="scroll-reveal">
+        <p class="section-label">WHAT'S INCLUDED</p>
+        <h2 style="font-family:var(--font-heading);font-size:2rem;margin-bottom:1.5rem;">Every Combo Includes</h2>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div class="contact-info-card" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:1rem 1.25rem;display:flex;gap:0.75rem;align-items:center;">
+            <span style="font-size:1.5rem;">✈</span><div><strong style="font-size:0.9rem;">Return Flights</strong><p style="font-size:0.8rem;color:var(--text-muted);margin:0;">Economy class from Chennai. Upgrades available.</p></div>
+          </div>
+          <div class="contact-info-card" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:1rem 1.25rem;display:flex;gap:0.75rem;align-items:center;">
+            <span style="font-size:1.5rem;">🏨</span><div><strong style="font-size:0.9rem;">4-Star Hotels</strong><p style="font-size:0.8rem;color:var(--text-muted);margin:0;">Handpicked, centrally located, breakfast included.</p></div>
+          </div>
+          <div class="contact-info-card" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:1rem 1.25rem;display:flex;gap:0.75rem;align-items:center;">
+            <span style="font-size:1.5rem;">🚌</span><div><strong style="font-size:0.9rem;">All Transfers</strong><p style="font-size:0.8rem;color:var(--text-muted);margin:0;">Airport pickups & drops, inter-city travel.</p></div>
+          </div>
+          <div class="contact-info-card" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:1rem 1.25rem;display:flex;gap:0.75rem;align-items:center;">
+            <span style="font-size:1.5rem;">🎫</span><div><strong style="font-size:0.9rem;">Major Sightseeing</strong><p style="font-size:0.8rem;color:var(--text-muted);margin:0;">Entry fees and guided tours at key attractions.</p></div>
+          </div>
+          <div class="contact-info-card" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:1rem 1.25rem;display:flex;gap:0.75rem;align-items:center;">
+            <span style="font-size:1.5rem;">📞</span><div><strong style="font-size:0.9rem;">24/7 Support</strong><p style="font-size:0.8rem;color:var(--text-muted);margin:0;">Dedicated travel manager on WhatsApp throughout.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-reveal">
+        <p class="section-label">WHAT TRAVELLERS SAY</p>
+        <h2 style="font-family:var(--font-heading);font-size:2rem;margin-bottom:1.5rem;">Real Reviews</h2>
+        <div class="combo-testi">
+          <div class="stars">★★★★★</div>
+          <p>"Booked the Malaysia + Thailand combo and it was flawless. Hotel upgrades, on-time transfers, and a guide who genuinely loved sharing his city. Worth every rupee."</p>
+          <div class="combo-testi-name">Priya Venkataraman</div>
+          <div class="combo-testi-dest">Malaysia + Thailand · Oct 2024</div>
+        </div>
+        <div class="combo-testi">
+          <div class="stars">★★★★★</div>
+          <p>"The Kerala + Maldives combo was honeymoon perfection. Houseboat in Alleppey one evening, overwater villa in Maldives two nights later. Still dreaming about it."</p>
+          <div class="combo-testi-name">Karthik & Divya S.</div>
+          <div class="combo-testi-dest">Kerala + Maldives · Jan 2025</div>
+        </div>
+        <div class="combo-testi">
+          <div class="stars">★★★★★</div>
+          <p>"Jolly Holidays made everything so stress-free. They coordinated both countries seamlessly – flights, visas, everything. The group discount saved us ₹12,000!"</p>
+          <div class="combo-testi-name">Ramesh Krishnamurthy</div>
+          <div class="combo-testi-dest">Dubai + Baku · Dec 2024</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="domestic-cta-strip scroll-reveal">
+      <p class="section-label">BUILD YOUR OWN COMBO</p>
+      <h3>Want a Custom Combination?</h3>
+      <p>Mix and match any destinations you love. We'll design the perfect itinerary and find you the best prices.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="contact.html" class="btn-primary">Design My Combo</a>
+        <a href="https://wa.me/919880946746?text=Hi! I'd like to enquire about a combo package." class="btn-outline" target="_blank">💬 WhatsApp Us</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo"><span class="logo-jolly">JOLLY</span><span class="logo-holidays">HOLIDAYS</span> <span class="logo-dot">✈</span></div>
+      <p>Chennai's most trusted travel company.</p>
+      <div class="footer-socials"><a href="#">📸</a><a href="#">📘</a><a href="#">▶</a><a href="#">💬</a></div>
+    </div>
+    <div class="footer-links-col">
+      <h4>Combo Packages</h4>
+      <ul>
+        <li><a href="combo.html">Malaysia + Thailand</a></li>
+        <li><a href="combo.html">Bali + Singapore</a></li>
+        <li><a href="combo.html">Maldives + Sri Lanka</a></li>
+        <li><a href="combo.html">Dubai + Baku</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="international.html">International</a></li>
+        <li><a href="domestic.html">Domestic</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919880946746">+91 9880946746</a></li>
+        <li><a href="tel:+919952009397">+91 9952009397</a></li>
+        <li><a href="mailto:jollyjoyholidays@gmail.com">jollyjoyholidays@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Jolly Holidays. All Rights Reserved. | Chennai, Tamil Nadu</p>
+    <div class="footer-rating">⭐ 4.9/5 · 413+ Google Reviews</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919880946746" class="whatsapp-float" target="_blank">💬</a>
+<script src="main.js"></script>
+</body>
+</html>

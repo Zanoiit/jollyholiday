@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Blog – Jolly Holidays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.blog-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 4rem;
+  align-items: start;
+}
+/* Featured Article */
+.blog-featured {
+  border-radius: 24px; overflow: hidden;
+  position: relative; height: 500px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  cursor: pointer; margin-bottom: 3rem;
+  transition: var(--transition);
+}
+.blog-featured:hover { transform: scale(1.01); }
+.blog-featured img {
+  position: absolute; inset: 0;
+  transition: transform 0.6s ease;
+}
+.blog-featured:hover img { transform: scale(1.05); }
+.blog-featured-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(transparent 20%, rgba(0,0,0,0.92) 100%);
+}
+.blog-featured-content {
+  position: relative; z-index: 2;
+  padding: 2.5rem;
+}
+.blog-featured-content .blog-cat {
+  background: var(--gold); color: var(--dark);
+  font-size: 0.7rem; font-weight: 800;
+  padding: 0.25rem 0.75rem; border-radius: 4px;
+  letter-spacing: 1px; text-transform: uppercase;
+  display: inline-block; margin-bottom: 0.75rem;
+}
+.blog-featured-content h2 {
+  font-family: var(--font-heading);
+  font-size: 2rem; line-height: 1.25;
+  margin-bottom: 0.75rem;
+}
+.blog-featured-content p { color: rgba(255,255,255,0.75); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem; }
+.blog-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+.blog-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+/* Blog Cards Grid */
+.blog-articles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+.blog-article-card {
+  background: var(--dark-3);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px; overflow: hidden;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.blog-article-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(201,168,76,0.3);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+.blog-article-card .ba-img { height: 200px; overflow: hidden; }
+.blog-article-card .ba-img img { transition: transform 0.5s ease; }
+.blog-article-card:hover .ba-img img { transform: scale(1.08); }
+.ba-body { padding: 1.25rem; }
+.ba-cat {
+  font-size: 0.7rem; font-weight: 700;
+  color: var(--gold); letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 0.4rem;
+}
+.ba-body h3 {
+  font-family: var(--font-heading);
+  font-size: 1.05rem; line-height: 1.3;
+  margin-bottom: 0.4rem;
+}
+.ba-body p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.75rem; }
+.ba-meta { font-size: 0.75rem; color: rgba(255,255,255,0.35); display: flex; justify-content: space-between; }
+.ba-read { font-size: 0.75rem; color: var(--gold); font-weight: 600; display: inline-flex; align-items: center; gap: 0.3rem; }
+
+/* Sidebar */
+.blog-sidebar { position: sticky; top: 100px; }
+.sidebar-box {
+  background: var(--dark-3);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px; padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.sidebar-box h4 {
+  font-size: 0.75rem; font-weight: 800;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.sidebar-search {
+  display: flex; gap: 0.5rem;
+}
+.sidebar-search input {
+  flex: 1; background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px; padding: 0.6rem 0.9rem;
+  color: var(--white); font-family: var(--font-body); font-size: 0.85rem;
+  outline: none;
+}
+.sidebar-search input:focus { border-color: var(--gold); }
+.sidebar-search button {
+  background: var(--gold); border: none; border-radius: 8px;
+  padding: 0.6rem 0.9rem; cursor: pointer; font-size: 0.9rem;
+  transition: var(--transition);
+}
+.sidebar-search button:hover { background: var(--gold-light); }
+.cat-list { display: flex; flex-direction: column; gap: 0.5rem; }
+.cat-list a {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.6rem 0.75rem; border-radius: 8px;
+  font-size: 0.85rem; color: var(--text-body);
+  transition: var(--transition);
+  border: 1px solid transparent;
+}
+.cat-list a:hover { background: rgba(201,168,76,0.08); border-color: rgba(201,168,76,0.2); color: var(--gold); }
+.cat-list a span { font-size: 0.75rem; color: var(--text-muted); background: rgba(255,255,255,0.06); padding: 0.1rem 0.4rem; border-radius: 4px; }
+.popular-post { display: flex; gap: 0.75rem; padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.popular-post:last-child { border-bottom: none; padding-bottom: 0; }
+.popular-post img { width: 70px; height: 60px; border-radius: 8px; flex-shrink: 0; object-fit: cover; }
+.popular-post-info h5 { font-size: 0.85rem; line-height: 1.3; margin-bottom: 0.25rem; }
+.popular-post-info p { font-size: 0.72rem; color: var(--text-muted); }
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tag-pill {
+  font-size: 0.75rem; padding: 0.3rem 0.7rem;
+  border-radius: 50px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text-muted); cursor: pointer;
+  transition: var(--transition);
+}
+.tag-pill:hover { background: rgba(201,168,76,0.1); border-color: rgba(201,168,76,0.3); color: var(--gold); }
+.newsletter-box {
+  background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04));
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 16px; padding: 1.5rem;
+  text-align: center;
+}
+.newsletter-box h4 { font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 0.4rem; }
+.newsletter-box p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; }
+.newsletter-box input {
+  width: 100%; background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px; padding: 0.65rem 1rem;
+  color: var(--white); font-family: var(--font-body); font-size: 0.85rem;
+  outline: none; margin-bottom: 0.5rem;
+}
+.newsletter-box input:focus { border-color: var(--gold); }
+.newsletter-box button {
+  width: 100%; background: var(--gold); color: var(--dark);
+  border: none; border-radius: 8px; padding: 0.7rem;
+  font-weight: 700; font-size: 0.85rem; cursor: pointer;
+  transition: var(--transition);
+}
+.newsletter-box button:hover { background: var(--gold-light); }
+
+/* Load More */
+.load-more-wrap { text-align: center; margin-top: 3rem; }
+
+@media (max-width: 1024px) {
+  .blog-layout { grid-template-columns: 1fr; }
+  .blog-sidebar { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+}
+@media (max-width: 768px) {
+  .blog-articles-grid { grid-template-columns: 1fr; }
+  .blog-sidebar { grid-template-columns: 1fr; }
+  .blog-featured { height: 400px; }
+  .blog-featured-content h2 { font-size: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><span class="logo-jolly">JOLLY</span><span class="logo-holidays">HOLIDAYS</span><span class="logo-dot">✈</span></a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About Us</a></li>
+      <li class="dropdown">
+        <a href="international.html" class="nav-link dropdown-toggle">International Tours <svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+        <ul class="dropdown-menu">
+          <li><a href="destination.html?dest=malaysia">🇲🇾 Malaysia</a></li>
+          <li><a href="destination.html?dest=thailand">🇹🇭 Thailand</a></li>
+          <li><a href="destination.html?dest=bali">🇮🇩 Bali</a></li>
+          <li><a href="destination.html?dest=mauritius">🇲🇺 Mauritius</a></li>
+          <li><a href="destination.html?dest=maldives">🇲🇻 Maldives</a></li>
+          <li><a href="destination.html?dest=baku">🇦🇿 Baku</a></li>
+        </ul>
+      </li>
+      <li><a href="domestic.html" class="nav-link">Domestic Tours</a></li>
+      <li><a href="combo.html" class="nav-link">Combo Packages</a></li>
+      <li><a href="blog.html" class="nav-link active">Blog</a></li>
+      <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+      <li><a href="contact.html" class="nav-cta">Book Now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-glow"></div>
+  <div class="page-hero-content">
+    <p class="section-label">TRAVEL INSPIRATION</p>
+    <h1>TRAVEL BLOG</h1>
+    <p>Tips, guides & stories from our travels around the world</p>
+  </div>
+</section>
+
+<section class="section" style="background:var(--dark);">
+  <div class="container">
+    <div class="blog-layout">
+
+      <!-- Main content -->
+      <div>
+        <!-- Featured -->
+        <div class="section-header" style="margin-bottom:1.5rem;">
+          <p class="section-label">EDITOR'S PICK</p>
+          <h2 class="section-title">Featured Article</h2>
+        </div>
+        <div class="blog-featured scroll-reveal" onclick="location.href='contact.html'">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=80" alt="Bali Guide">
+          <div class="blog-featured-overlay"></div>
+          <div class="blog-featured-content">
+            <span class="blog-cat">Destination Guide</span>
+            <h2>The Ultimate 7-Day Bali Itinerary for First-Timers (2025 Edition)</h2>
+            <p>From Ubud's sacred rice terraces to Seminyak's golden sunsets – here's everything you need for an unforgettable week in the Island of Gods.</p>
+            <div class="blog-meta">
+              <span>✍ Jolly Holidays Team</span>
+              <span>📅 15 March 2025</span>
+              <span>⏱ 8 min read</span>
+              <span>👁 4,200 views</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Articles Grid -->
+        <div class="section-header" style="margin-bottom:1.5rem;">
+          <p class="section-label">LATEST POSTS</p>
+          <h2 class="section-title">Travel Stories & Tips</h2>
+        </div>
+        <div class="blog-articles-grid">
+
+          <div class="blog-article-card scroll-reveal" onclick="location.href='contact.html'">
+            <div class="ba-img"><img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=600&q=80" alt="Malaysia" loading="lazy"></div>
+            <div class="ba-body">
+              <div class="ba-cat">Travel Tips</div>
+              <h3>Malaysia on a Budget: How We Did 6 Days for Under ₹15,000</h3>
+              <p>Cheap street food, free attractions and smart hotel hacks that slash your Malaysia holiday bill without sacrificing fun.</p>
+              <div class="ba-meta"><span>📅 10 Mar 2025</span><span>⏱ 6 min read</span></div>
+              <a class="ba-read" style="margin-top:0.5rem;display:inline-flex;">Read Article →</a>
+            </div>
+          </div>
+
+          <div class="blog-article-card scroll-reveal" onclick="location.href='contact.html'">
+            <div class="ba-img"><img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600&q=80" alt="Maldives" loading="lazy"></div>
+            <div class="ba-body">
+              <div class="ba-cat">Honeymoon</div>
+              <h3>Maldives on an Indian Budget: Is it Really Possible?</h3>
+              <p>Spoiler: yes. We break down exactly how couples can experience overwater villas without spending a fortune. Real prices, real tips.</p>
+              <div class="ba-meta"><span>📅 02 Mar 2025</span><span>⏱ 7 min read</span></div>
+              <a class="ba-read" style="margin-top:0.5rem;display:inline-flex;">Read Article →</a>
+            </div>
+          </div>
+
+          <div class="blog-article-card scroll-reveal" onclick="location.href='contact.html'">
+            <div class="ba-img"><img src="https://images.unsplash.com/photo-1610041321327-b794c052db27?w=600&q=80" alt="Kashmir" loading="lazy"></div>
+            <div class="ba-body">
+              <div class="ba-cat">Domestic</div>
+              <h3>Kashmir in April: Why Spring is the Best Time to Visit the Valley</h3>
+              <p>Cherry blossoms, tulip gardens and snow-capped peaks. April Kashmir is a photographer's paradise and surprisingly affordable.</p>
+              <div class="ba-meta"><span>📅 22 Feb 2025</span><span>⏱ 5 min read</span></div>
+              <a class="ba-read" style="margin-top:0.5rem;display:inline-flex;">Read Article →</a>
+            </div>
+          </div>
+
+          <div class="blog-article-card scroll-reveal" onclick="location.href='contact.html'">
+            <div class="ba-img"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80" alt="Dubai" loading="lazy"></div>
+            <div class="ba-body">
+              <div class="ba-cat">Guide</div>
+              <h3>Dubai Visa Guide 2025: Everything Indians Need to Know</h3>
+              <p>Tourist visa fees, processing time, requirements and pro tips from hundreds of our clients who've visited Dubai.</p>
+              <div class="ba-meta"><span>📅 14 Feb 2025</span><span>⏱ 4 min read</span></div>
+              <a class="ba-read" style="margin-top:0.5rem;display:inline-flex;">Read Article →</a>
+            </div>
+          </div>
+
+          <div class="blog-article-card scroll-reveal" onclick="location.href='contact.html'">
+            <div class="ba-img"><img src="https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?w=600&q=80" alt="Mauritius" loading="lazy"></div>
+            <div class="ba-body">
+              <div class="ba-cat">Packing Tips</div>
+              <h3>What to Pack for a Mauritius Beach Holiday: The Ultimate Checklist</h3>
+              <p>Don't leave without these 15 items. Our travel team's hard-won packing wisdom from dozens of Indian Ocean trips.</p>
+              <div class="ba-meta"><span>📅 05 Feb 2025</span><span>⏱ 5 min read</span></div>
+              <a class="ba-read" style="margin-top:0.5rem;display:inline-flex;">Read Article →</a>
+            </div>
+          </div>
+
+          <div class="blog-article-card scroll-reveal" onclick="location.href='contact.html'">
+            <div class="ba-img"><img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80" alt="Thailand" loading="lazy"></div>
+            <div class="ba-body">
+              <div class="ba-cat">Food & Culture</div>
+              <h3>Thai Street Food: A Tamil Traveller's Guide to Eating Like a Local</h3>
+              <p>Which dishes work for vegetarians, what to avoid, hidden gems near tourist spots – from someone who's eaten their way across Thailand.</p>
+              <div class="ba-meta"><span>📅 28 Jan 2025</span><span>⏱ 6 min read</span></div>
+              <a class="ba-read" style="margin-top:0.5rem;display:inline-flex;">Read Article →</a>
+            </div>
+          </div>
+
+          <div class="blog-article-card scroll-reveal" onclick="location.href='contact.html'">
+            <div class="ba-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Baku" loading="lazy"></div>
+            <div class="ba-body">
+              <div class="ba-cat">Hidden Gems</div>
+              <h3>Why Baku Should Be on Every Indian Traveller's 2025 Bucket List</h3>
+              <p>Visa on arrival, affordable prices, stunning architecture and almost no crowds. Baku is Southeast Asia's next big thing.</p>
+              <div class="ba-meta"><span>📅 20 Jan 2025</span><span>⏱ 5 min read</span></div>
+              <a class="ba-read" style="margin-top:0.5rem;display:inline-flex;">Read Article →</a>
+            </div>
+          </div>
+
+          <div class="blog-article-card scroll-reveal" onclick="location.href='contact.html'">
+            <div class="ba-img"><img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=600&q=80" alt="Goa" loading="lazy"></div>
+            <div class="ba-body">
+              <div class="ba-cat">Domestic</div>
+              <h3>South Goa vs North Goa: Which One Should You Visit?</h3>
+              <p>Party vibes vs peaceful beaches, backpacker joints vs luxury resorts. A no-nonsense breakdown for every type of traveller.</p>
+              <div class="ba-meta"><span>📅 12 Jan 2025</span><span>⏱ 4 min read</span></div>
+              <a class="ba-read" style="margin-top:0.5rem;display:inline-flex;">Read Article →</a>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="load-more-wrap scroll-reveal">
+          <a href="contact.html" class="btn-outline">Load More Articles</a>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="blog-sidebar">
+
+        <div class="sidebar-box">
+          <h4>Search</h4>
+          <div class="sidebar-search">
+            <input type="text" placeholder="Search articles...">
+            <button>🔍</button>
+          </div>
+        </div>
+
+        <div class="sidebar-box">
+          <h4>Categories</h4>
+          <div class="cat-list">
+            <a href="#">🗺 Destination Guides <span>12</span></a>
+            <a href="#">💡 Travel Tips <span>9</span></a>
+            <a href="#">💑 Honeymoon <span>6</span></a>
+            <a href="#">🏔 Domestic India <span>8</span></a>
+            <a href="#">🍜 Food & Culture <span>5</span></a>
+            <a href="#">🎒 Packing Tips <span>4</span></a>
+            <a href="#">💰 Budget Travel <span>7</span></a>
+            <a href="#">💎 Hidden Gems <span>6</span></a>
+          </div>
+        </div>
+
+        <div class="sidebar-box">
+          <h4>Popular Posts</h4>
+          <div class="popular-post">
+            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=200&q=70" alt="Bali">
+            <div class="popular-post-info">
+              <h5>Ultimate Bali Itinerary 2025</h5>
+              <p>📅 Mar 2025 · ⏱ 8 min</p>
+            </div>
+          </div>
+          <div class="popular-post">
+            <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=200&q=70" alt="Maldives">
+            <div class="popular-post-info">
+              <h5>Maldives on an Indian Budget</h5>
+              <p>📅 Mar 2025 · ⏱ 7 min</p>
+            </div>
+          </div>
+          <div class="popular-post">
+            <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=200&q=70" alt="Malaysia">
+            <div class="popular-post-info">
+              <h5>Malaysia Under ₹15,000</h5>
+              <p>📅 Feb 2025 · ⏱ 6 min</p>
+            </div>
+          </div>
+          <div class="popular-post">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&q=70" alt="Baku">
+            <div class="popular-post-info">
+              <h5>Why Visit Baku in 2025</h5>
+              <p>📅 Jan 2025 · ⏱ 5 min</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-box">
+          <h4>Tags</h4>
+          <div class="tag-cloud">
+            <span class="tag-pill">Bali</span>
+            <span class="tag-pill">Malaysia</span>
+            <span class="tag-pill">Maldives</span>
+            <span class="tag-pill">Budget Travel</span>
+            <span class="tag-pill">Honeymoon</span>
+            <span class="tag-pill">Kashmir</span>
+            <span class="tag-pill">Thailand</span>
+            <span class="tag-pill">Dubai</span>
+            <span class="tag-pill">Goa</span>
+            <span class="tag-pill">Visa Tips</span>
+            <span class="tag-pill">Mauritius</span>
+            <span class="tag-pill">Kerala</span>
+            <span class="tag-pill">Food</span>
+            <span class="tag-pill">Packing</span>
+            <span class="tag-pill">Backpacking</span>
+          </div>
+        </div>
+
+        <div class="newsletter-box">
+          <h4>✉ Travel Newsletter</h4>
+          <p>Get travel deals, tips & destination guides delivered to your inbox every week.</p>
+          <input type="email" placeholder="your@email.com" id="nlEmail">
+          <button onclick="subscribeNL()">Subscribe Free</button>
+          <p style="font-size:0.7rem;color:var(--text-muted);margin-top:0.5rem;">No spam. Unsubscribe anytime.</p>
+        </div>
+
+        <div class="sidebar-box" style="background:linear-gradient(135deg,rgba(201,168,76,0.1),rgba(201,168,76,0.03));">
+          <h4 style="color:var(--white);">📞 Plan Your Trip</h4>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1.25rem;">Inspired by an article? Talk to our travel experts and book your dream holiday.</p>
+          <a href="contact.html" class="btn-primary" style="width:100%;justify-content:center;font-size:0.85rem;">Get a Free Quote</a>
+          <a href="https://wa.me/919880946746" target="_blank" class="btn-outline" style="width:100%;justify-content:center;font-size:0.85rem;margin-top:0.6rem;">💬 WhatsApp Us</a>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo"><span class="logo-jolly">JOLLY</span><span class="logo-holidays">HOLIDAYS</span> <span class="logo-dot">✈</span></div>
+      <p>Chennai's most trusted travel company.</p>
+      <div class="footer-socials"><a href="#">📸</a><a href="#">📘</a><a href="#">▶</a><a href="#">💬</a></div>
+    </div>
+    <div class="footer-links-col">
+      <h4>International Tours</h4>
+      <ul>
+        <li><a href="destination.html?dest=malaysia">Malaysia</a></li>
+        <li><a href="destination.html?dest=bali">Bali</a></li>
+        <li><a href="destination.html?dest=maldives">Maldives</a></li>
+        <li><a href="destination.html?dest=mauritius">Mauritius</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="domestic.html">Domestic Tours</a></li>
+        <li><a href="combo.html">Combo Packages</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919880946746">+91 9880946746</a></li>
+        <li><a href="tel:+919952009397">+91 9952009397</a></li>
+        <li><a href="mailto:jollyjoyholidays@gmail.com">jollyjoyholidays@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Jolly Holidays. All Rights Reserved. | Chennai, Tamil Nadu</p>
+    <div class="footer-rating">⭐ 4.9/5 · 413+ Google Reviews</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919880946746" class="whatsapp-float" target="_blank">💬</a>
+<script src="main.js"></script>
+<script>
+function subscribeNL() {
+  const input = document.getElementById('nlEmail');
+  const btn = input.nextElementSibling;
+  if (!input.value || !input.value.includes('@')) {
+    input.style.borderColor = '#ff4444';
+    return;
+  }
+  input.style.borderColor = '';
+  btn.textContent = '✓ Subscribed!';
+  btn.style.background = '#2ecc71';
+  input.value = '';
+  setTimeout(() => {
+    btn.textContent = 'Subscribe Free';
+    btn.style.background = '';
+  }, 3000);
+}
+</script>
+</body>
+</html>

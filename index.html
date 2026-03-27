@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jolly Holidays – Dream Destinations Await</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-jolly">JOLLY</span><span class="logo-holidays">HOLIDAYS</span>
+      <span class="logo-dot">✈</span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link active">Home</a></li>
+      <li><a href="about.html" class="nav-link">About Us</a></li>
+      <li class="dropdown">
+        <a href="international.html" class="nav-link dropdown-toggle">International Tours <svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+        <ul class="dropdown-menu">
+          <li><a href="destination.html?dest=malaysia">🇲🇾 Malaysia</a></li>
+          <li><a href="destination.html?dest=thailand">🇹🇭 Thailand</a></li>
+          <li><a href="destination.html?dest=bali">🇮🇩 Bali</a></li>
+          <li><a href="destination.html?dest=mauritius">🇲🇺 Mauritius</a></li>
+          <li><a href="destination.html?dest=maldives">🇲🇻 Maldives</a></li>
+          <li><a href="destination.html?dest=baku">🇦🇿 Baku</a></li>
+        </ul>
+      </li>
+      <li><a href="domestic.html" class="nav-link">Domestic Tours</a></li>
+      <li><a href="combo.html" class="nav-link">Combo Packages</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+      <li><a href="contact.html" class="nav-cta">Book Now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1600&q=80')"></div>
+    <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1600&q=80')"></div>
+    <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80')"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-tagline reveal-up">Chennai's Most Trusted Travel Company</p>
+    <h1 class="hero-title reveal-up delay-1">DREAM <br><span class="hero-title-accent">DESTINATIONS</span></h1>
+    <p class="hero-sub reveal-up delay-2">Explore Thailand, Dubai, Maldives & more with exclusive holiday packages starting from ₹9,990/-</p>
+    <div class="hero-actions reveal-up delay-3">
+      <a href="international.html" class="btn-primary">Explore Tours</a>
+      <a href="contact.html" class="btn-outline">Get Free Quote</a>
+    </div>
+    <div class="hero-stats reveal-up delay-4">
+      <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Tours Completed</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">413+</span><span class="stat-label">Happy Reviews</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">25+</span><span class="stat-label">Destinations</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll-cards">
+    <div class="scroll-card" onclick="location.href='destination.html?dest=malaysia'">
+      <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=300&q=80" alt="Malaysia">
+      <span>Malaysia</span>
+    </div>
+    <div class="scroll-card" onclick="location.href='destination.html?dest=bali'">
+      <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=300&q=80" alt="Bali">
+      <span>Bali</span>
+    </div>
+    <div class="scroll-card" onclick="location.href='destination.html?dest=maldives'">
+      <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=300&q=80" alt="Maldives">
+      <span>Maldives</span>
+    </div>
+    <div class="scroll-card" onclick="location.href='destination.html?dest=thailand'">
+      <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=300&q=80" alt="Thailand">
+      <span>Thailand</span>
+    </div>
+    <div class="scroll-card" onclick="location.href='destination.html?dest=mauritius'">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&q=80" alt="Mauritius">
+      <span>Mauritius</span>
+    </div>
+  </div>
+  <div class="hero-indicators">
+    <span class="indicator active"></span>
+    <span class="indicator"></span>
+    <span class="indicator"></span>
+  </div>
+</section>
+
+<!-- INTERNATIONAL TOURS -->
+<section class="section tours-section" id="international">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">EXPLORE THE WORLD</p>
+      <h2 class="section-title">International Tour Packages</h2>
+      <p class="section-sub">Handcrafted journeys to the most spectacular destinations on earth</p>
+    </div>
+    <div class="tours-grid">
+      <div class="tour-card" onclick="location.href='destination.html?dest=malaysia'">
+        <div class="tour-img-wrap">
+          <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=600&q=80" alt="Malaysia" loading="lazy">
+          <div class="tour-badge">BESTSELLER</div>
+          <div class="tour-overlay">
+            <a href="destination.html?dest=malaysia" class="tour-explore-btn">Explore →</a>
+          </div>
+        </div>
+        <div class="tour-info">
+          <h3>Malaysia</h3>
+          <p>Twin towers, rainforests & beaches</p>
+          <div class="tour-meta">
+            <span class="tour-price">₹9,990<small>/person</small></span>
+            <span class="tour-nights">5N/6D</span>
+          </div>
+        </div>
+      </div>
+      <div class="tour-card" onclick="location.href='destination.html?dest=thailand'">
+        <div class="tour-img-wrap">
+          <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80" alt="Thailand" loading="lazy">
+          <div class="tour-overlay">
+            <a href="destination.html?dest=thailand" class="tour-explore-btn">Explore →</a>
+          </div>
+        </div>
+        <div class="tour-info">
+          <h3>Thailand</h3>
+          <p>Temples, islands & street food paradise</p>
+          <div class="tour-meta">
+            <span class="tour-price">₹9,990<small>/person</small></span>
+            <span class="tour-nights">5N/6D</span>
+          </div>
+        </div>
+      </div>
+      <div class="tour-card featured" onclick="location.href='destination.html?dest=bali'">
+        <div class="tour-img-wrap">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali" loading="lazy">
+          <div class="tour-badge">TRENDING</div>
+          <div class="tour-overlay">
+            <a href="destination.html?dest=bali" class="tour-explore-btn">Explore →</a>
+          </div>
+        </div>
+        <div class="tour-info">
+          <h3>Bali</h3>
+          <p>Island of Gods – culture & serenity</p>
+          <div class="tour-meta">
+            <span class="tour-price">₹18,990<small>/person</small></span>
+            <span class="tour-nights">6N/7D</span>
+          </div>
+        </div>
+      </div>
+      <div class="tour-card" onclick="location.href='destination.html?dest=mauritius'">
+        <div class="tour-img-wrap">
+          <img src="https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?w=600&q=80" alt="Mauritius" loading="lazy">
+          <div class="tour-overlay">
+            <a href="destination.html?dest=mauritius" class="tour-explore-btn">Explore →</a>
+          </div>
+        </div>
+        <div class="tour-info">
+          <h3>Mauritius</h3>
+          <p>Turquoise lagoons & luxury resorts</p>
+          <div class="tour-meta">
+            <span class="tour-price">₹19,997<small>/person</small></span>
+            <span class="tour-nights">6N/7D</span>
+          </div>
+        </div>
+      </div>
+      <div class="tour-card" onclick="location.href='destination.html?dest=maldives'">
+        <div class="tour-img-wrap">
+          <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600&q=80" alt="Maldives" loading="lazy">
+          <div class="tour-badge">LUXURY</div>
+          <div class="tour-overlay">
+            <a href="destination.html?dest=maldives" class="tour-explore-btn">Explore →</a>
+          </div>
+        </div>
+        <div class="tour-info">
+          <h3>Maldives</h3>
+          <p>Overwater villas & crystal lagoons</p>
+          <div class="tour-meta">
+            <span class="tour-price">₹19,997<small>/person</small></span>
+            <span class="tour-nights">5N/6D</span>
+          </div>
+        </div>
+      </div>
+      <div class="tour-card" onclick="location.href='destination.html?dest=baku'">
+        <div class="tour-img-wrap">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Baku" loading="lazy">
+          <div class="tour-overlay">
+            <a href="destination.html?dest=baku" class="tour-explore-btn">Explore →</a>
+          </div>
+        </div>
+        <div class="tour-info">
+          <h3>Baku</h3>
+          <p>Ancient meets ultramodern Azerbaijan</p>
+          <div class="tour-meta">
+            <span class="tour-price">₹22,997<small>/person</small></span>
+            <span class="tour-nights">5N/6D</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section-cta">
+      <a href="international.html" class="btn-primary">View All International Tours</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section why-section">
+  <div class="why-bg"></div>
+  <div class="container">
+    <div class="section-header light">
+      <p class="section-label">WHY JOLLY HOLIDAYS</p>
+      <h2 class="section-title">Every Journey, Perfectly Crafted</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">✈</div>
+        <h3>Flights Included</h3>
+        <p>Round-trip airfare from major Indian cities included in all our packages</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🏨</div>
+        <h3>Premium Hotels</h3>
+        <p>Handpicked 3–5 star hotels with daily breakfast for a comfortable stay</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🚌</div>
+        <h3>Transfers</h3>
+        <p>Smooth airport-to-hotel and sightseeing transfers, fully managed for you</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🗺</div>
+        <h3>Expert Guides</h3>
+        <p>Experienced local guides who make every destination come alive</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📋</div>
+        <h3>Visa Assistance</h3>
+        <p>Complete documentation support for hassle-free visa processing</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🛡</div>
+        <h3>Travel Insurance</h3>
+        <p>Comprehensive travel insurance for your complete peace of mind</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOMESTIC TOURS -->
+<section class="section domestic-section" id="domestic">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">EXPLORE INDIA</p>
+      <h2 class="section-title">Domestic Tour Packages</h2>
+      <p class="section-sub">Discover the incredible diversity of India with our curated getaways</p>
+    </div>
+    <div class="domestic-grid">
+      <div class="domestic-card">
+        <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=600&q=80" alt="Goa" loading="lazy">
+        <div class="domestic-info">
+          <h3>Goa</h3>
+          <span class="d-price">₹9,997/-</span>
+          <a href="contact.html" class="d-btn">Book Now</a>
+        </div>
+      </div>
+      <div class="domestic-card">
+        <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?w=600&q=80" alt="Andaman" loading="lazy">
+        <div class="domestic-info">
+          <h3>Andaman</h3>
+          <span class="d-price">₹12,997/-</span>
+          <a href="contact.html" class="d-btn">Book Now</a>
+        </div>
+      </div>
+      <div class="domestic-card">
+        <img src="https://images.unsplash.com/photo-1602301661033-1c2e9b0d3bc1?w=600&q=80" alt="Kerala" loading="lazy">
+        <div class="domestic-info">
+          <h3>Kerala</h3>
+          <span class="d-price">₹12,997/-</span>
+          <a href="contact.html" class="d-btn">Book Now</a>
+        </div>
+      </div>
+      <div class="domestic-card">
+        <img src="https://images.unsplash.com/photo-1477587458883-47145ed31b0c?w=600&q=80" alt="Manali" loading="lazy">
+        <div class="domestic-info">
+          <h3>Manali</h3>
+          <span class="d-price">₹12,997/-</span>
+          <a href="contact.html" class="d-btn">Book Now</a>
+        </div>
+      </div>
+      <div class="domestic-card">
+        <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=600&q=80" alt="Kashmir" loading="lazy">
+        <div class="domestic-info">
+          <h3>Kashmir</h3>
+          <span class="d-price">₹14,497/-</span>
+          <a href="contact.html" class="d-btn">Book Now</a>
+        </div>
+      </div>
+      <div class="domestic-card">
+        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=600&q=80" alt="Darjeeling" loading="lazy">
+        <div class="domestic-info">
+          <h3>Darjeeling</h3>
+          <span class="d-price">₹14,497/-</span>
+          <a href="contact.html" class="d-btn">Book Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="section-cta">
+      <a href="domestic.html" class="btn-primary">View All Domestic Tours</a>
+    </div>
+  </div>
+</section>
+
+<!-- CELEBRITY COLLABORATION -->
+<section class="section celeb-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">AS SEEN WITH</p>
+      <h2 class="section-title">Celebrity Collaborations</h2>
+      <p class="section-sub">Trusted by influencers and content creators across South India</p>
+    </div>
+    <div class="celeb-grid">
+      <div class="celeb-card">
+        <div class="celeb-img-wrap">
+          <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=400&q=80" alt="VJ Siddhu Vlogs" loading="lazy">
+          <div class="celeb-tag">Thailand Series</div>
+        </div>
+        <div class="celeb-name">VJ Siddhu Vlogs</div>
+      </div>
+      <div class="celeb-card">
+        <div class="celeb-img-wrap">
+          <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=400&q=80" alt="Way2go Madhavan" loading="lazy">
+          <div class="celeb-tag">Thailand Series</div>
+        </div>
+        <div class="celeb-name">Way2go Madhavan</div>
+      </div>
+      <div class="celeb-card">
+        <div class="celeb-img-wrap">
+          <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=400&q=80" alt="Senthil Sreeja" loading="lazy">
+          <div class="celeb-tag">Malaysia Series</div>
+        </div>
+        <div class="celeb-name">Senthil Sreeja</div>
+      </div>
+      <div class="celeb-card">
+        <div class="celeb-img-wrap">
+          <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?w=400&q=80" alt="RJ Chandru Vlogs" loading="lazy">
+          <div class="celeb-tag">Andaman Series</div>
+        </div>
+        <div class="celeb-name">RJ Chandru Vlogs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">TRAVELLER STORIES</p>
+      <h2 class="section-title">413+ Happy Customers</h2>
+      <p class="section-sub">Real experiences from our beloved travellers</p>
+    </div>
+    <div class="testi-slider" id="testiSlider">
+      <div class="testi-track" id="testiTrack">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"Well organised trip, gave first preference to my safety. Explained my tour package which made me enjoy the Malaysia trip fully!"</p>
+          <div class="testi-author"><div class="testi-avatar">D</div><div><strong>Dhanush</strong><span>Malaysia Tour</span></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"Trusted travel company in Chennai. Very good arrangement in Malaysia trip. Good hotel and nice food throughout the trip."</p>
+          <div class="testi-author"><div class="testi-avatar">H</div><div><strong>Harshika</strong><span>Malaysia Tour</span></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"Malaysia tour with 20 members – Ms. Mahadevi Madam very well organised the trip. Prices are affordable and service is the best!"</p>
+          <div class="testi-author"><div class="testi-avatar">A</div><div><strong>Arjun</strong><span>Malaysia Group Tour</span></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"Andaman trip was handled pretty well, met all our expectations. Hotels, cab facilities and guides were really approachable and safe."</p>
+          <div class="testi-author"><div class="testi-avatar">S</div><div><strong>Saranya M</strong><span>Andaman Tour</span></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"Chose Jolly Holiday for our 5-day Malaysia family trip and it was a wonderful experience. Would definitely recommend!"</p>
+          <div class="testi-author"><div class="testi-avatar">B</div><div><strong>Bhuvanesh G</strong><span>Malaysia Family Tour</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-controls">
+      <button class="testi-btn" id="testiPrev">‹</button>
+      <button class="testi-btn" id="testiNext">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="section faq-section">
+  <div class="container faq-container">
+    <div class="faq-visual">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80" alt="Travel" loading="lazy">
+      <div class="faq-visual-badge">
+        <span class="faq-badge-num">25+</span>
+        <span>Destinations</span>
+      </div>
+    </div>
+    <div class="faq-content">
+      <p class="section-label">GOT QUESTIONS?</p>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">What services does Jolly Holidays offer? <span class="faq-icon">+</span></button>
+          <div class="faq-a">We offer complete travel solutions including international tour packages, visa assistance, hotel bookings, sightseeing tours, airport transfers, travel insurance, and customized holiday plans.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can I customize my holiday package? <span class="faq-icon">+</span></button>
+          <div class="faq-a">Yes, we specialize in tailor-made holiday packages. You can customize your itinerary, hotel preferences, travel dates, and sightseeing plans as per your needs and budget.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Do you provide visa assistance? <span class="faq-icon">+</span></button>
+          <div class="faq-a">Absolutely! We offer visa support for most international destinations. Our team guides you through the documentation process and ensures smooth application submissions.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Are prices inclusive of all taxes and charges? <span class="faq-icon">+</span></button>
+          <div class="faq-a">Yes, unless otherwise mentioned, our package prices include all applicable taxes, service charges, and fees. Any optional activity or personal expense will be mentioned separately.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Do you offer group tours or private packages? <span class="faq-icon">+</span></button>
+          <div class="faq-a">We offer both! You can join our fixed departure group tours or opt for a private/family package with customized services tailored to your group.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What is your cancellation policy? <span class="faq-icon">+</span></button>
+          <div class="faq-a">Our cancellation policy varies by destination and service provider. We share detailed cancellation terms with every booking. Refunds are processed based on those terms.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG SECTION -->
+<section class="section blog-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">TRAVEL INSIGHTS</p>
+      <h2 class="section-title">Latest from Our Blog</h2>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card featured-blog">
+        <div class="blog-img-wrap">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80" alt="Bali Blog" loading="lazy">
+        </div>
+        <div class="blog-info">
+          <span class="blog-tag">Travel Guide</span>
+          <span class="blog-date">28 Dec, 2025</span>
+          <h3>Bali: The Island of Gods and Endless Experiences</h3>
+          <p>Bali, Indonesia's most famous island, is a dream destination for travelers seeking the perfect mix of culture, nature, and serenity...</p>
+          <a href="blog.html" class="blog-read">Read More →</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?w=600&q=80" alt="World Travel" loading="lazy">
+        </div>
+        <div class="blog-info">
+          <span class="blog-tag">Blog</span>
+          <span class="blog-date">28 Dec, 2025</span>
+          <h3>Travelling Around the World: A Journey Beyond Borders</h3>
+          <a href="blog.html" class="blog-read">Read More →</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600&q=80" alt="Family Travel" loading="lazy">
+        </div>
+        <div class="blog-info">
+          <span class="blog-tag">City Tour</span>
+          <span class="blog-date">18 Apr, 2025</span>
+          <h3>Top 10 Places to Travel in the World with Your Family</h3>
+          <a href="blog.html" class="blog-read">Read More →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT BANNER -->
+<section class="cta-section">
+  <div class="cta-bg" style="background-image: url('https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1600&q=80')"></div>
+  <div class="cta-overlay"></div>
+  <div class="cta-content">
+    <p class="section-label light">START YOUR JOURNEY</p>
+    <h2>Want to Join Us, But Still Have Questions?</h2>
+    <p>Leave a request and our travel experts will get back to you within 24 hours.</p>
+    <div class="cta-form">
+      <input type="text" placeholder="Your Name" class="cta-input">
+      <input type="tel" placeholder="Phone Number" class="cta-input">
+      <select class="cta-input cta-select">
+        <option value="">Select Destination</option>
+        <option>Malaysia</option><option>Thailand</option><option>Bali</option>
+        <option>Mauritius</option><option>Maldives</option><option>Baku</option>
+        <option>Goa</option><option>Andaman</option><option>Kashmir</option>
+      </select>
+      <button class="btn-primary cta-submit">Send Enquiry</button>
+    </div>
+    <div class="cta-contact-info">
+      <a href="tel:+919880946746">📞 +91 9880946746</a>
+      <a href="mailto:jollyjoyholidays@gmail.com">✉ jollyjoyholidays@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo"><span class="logo-jolly">JOLLY</span><span class="logo-holidays">HOLIDAYS</span> <span class="logo-dot">✈</span></div>
+      <p>Chennai's most trusted travel company, crafting unforgettable journeys across India and the world since 2020.</p>
+      <div class="footer-socials">
+        <a href="#" aria-label="Instagram">📸</a>
+        <a href="#" aria-label="Facebook">📘</a>
+        <a href="#" aria-label="YouTube">▶</a>
+        <a href="#" aria-label="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="footer-links-col">
+      <h4>International Tours</h4>
+      <ul>
+        <li><a href="destination.html?dest=malaysia">Malaysia</a></li>
+        <li><a href="destination.html?dest=thailand">Thailand</a></li>
+        <li><a href="destination.html?dest=bali">Bali</a></li>
+        <li><a href="destination.html?dest=mauritius">Mauritius</a></li>
+        <li><a href="destination.html?dest=maldives">Maldives</a></li>
+        <li><a href="destination.html?dest=baku">Baku</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-col">
+      <h4>Domestic Tours</h4>
+      <ul>
+        <li><a href="domestic.html">Goa</a></li>
+        <li><a href="domestic.html">Andaman</a></li>
+        <li><a href="domestic.html">Kerala</a></li>
+        <li><a href="domestic.html">Kashmir</a></li>
+        <li><a href="domestic.html">Manali</a></li>
+        <li><a href="domestic.html">Darjeeling</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="combo.html">Combo Packages</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+      <h4 style="margin-top:1.5rem;">Contact</h4>
+      <ul>
+        <li><a href="tel:+919880946746">+91 9880946746</a></li>
+        <li><a href="tel:+919952009397">+91 9952009397</a></li>
+        <li><a href="mailto:jollyjoyholidays@gmail.com">jollyjoyholidays@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Jolly Holidays. All Rights Reserved. | Chennai, Tamil Nadu</p>
+    <div class="footer-rating">⭐ 4.9/5 · 413+ Google Reviews</div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

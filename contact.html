@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us – Jolly Holidays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+.contact-form-wrap {
+  background: var(--dark-3);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  padding: 3rem;
+}
+.contact-form-wrap h2 {
+  font-family: var(--font-heading);
+  font-size: 2rem; margin-bottom: 0.5rem;
+}
+.contact-form-wrap p { color: var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem; }
+.form-group { margin-bottom: 1.25rem; }
+.form-group label {
+  display: block; font-size: 0.8rem; font-weight: 600;
+  color: var(--text-muted); letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 0.4rem;
+}
+.form-control {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px; padding: 0.85rem 1.25rem;
+  color: var(--white); font-family: var(--font-body); font-size: 0.9rem;
+  transition: all 0.3s ease; outline: none;
+}
+.form-control::placeholder { color: rgba(255,255,255,0.3); }
+.form-control:focus { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+select.form-control { cursor: pointer; }
+select.form-control option { background: var(--dark-2); }
+textarea.form-control { height: 120px; resize: vertical; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.submit-btn {
+  width: 100%; padding: 1rem; font-size: 1rem;
+  margin-top: 0.5rem;
+}
+.contact-info-side { }
+.contact-info-side h3 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem; margin-bottom: 1.5rem;
+}
+.contact-info-card {
+  background: var(--dark-3);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px; padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  transition: all 0.3s ease;
+  display: flex; gap: 1rem; align-items: flex-start;
+}
+.contact-info-card:hover { border-color: rgba(201,168,76,0.3); transform: translateX(5px); }
+.contact-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: rgba(201,168,76,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0;
+  border: 1px solid rgba(201,168,76,0.2);
+}
+.contact-info-card h4 { font-size: 0.8rem; color: var(--gold); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.3rem; }
+.contact-info-card p { font-size: 0.875rem; color: rgba(255,255,255,0.7); line-height: 1.5; }
+.contact-info-card a { color: var(--gold-light); }
+.map-embed {
+  margin-top: 2rem; border-radius: 16px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+@media (max-width: 768px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><span class="logo-jolly">JOLLY</span><span class="logo-holidays">HOLIDAYS</span><span class="logo-dot">✈</span></a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About Us</a></li>
+      <li class="dropdown">
+        <a href="international.html" class="nav-link dropdown-toggle">International Tours <svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+        <ul class="dropdown-menu">
+          <li><a href="destination.html?dest=malaysia">🇲🇾 Malaysia</a></li>
+          <li><a href="destination.html?dest=thailand">🇹🇭 Thailand</a></li>
+          <li><a href="destination.html?dest=bali">🇮🇩 Bali</a></li>
+          <li><a href="destination.html?dest=mauritius">🇲🇺 Mauritius</a></li>
+          <li><a href="destination.html?dest=maldives">🇲🇻 Maldives</a></li>
+          <li><a href="destination.html?dest=baku">🇦🇿 Baku</a></li>
+        </ul>
+      </li>
+      <li><a href="domestic.html" class="nav-link">Domestic Tours</a></li>
+      <li><a href="combo.html" class="nav-link">Combo Packages</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="contact.html" class="nav-link active">Contact Us</a></li>
+      <li><a href="contact.html" class="nav-cta">Book Now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-glow"></div>
+  <div class="page-hero-content">
+    <p class="section-label">GET IN TOUCH</p>
+    <h1>CONTACT US</h1>
+    <p>Our travel experts are ready to craft your perfect holiday</p>
+  </div>
+</section>
+
+<section class="section" style="background:var(--dark);">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-form-wrap scroll-reveal">
+        <p class="section-label">SEND AN ENQUIRY</p>
+        <h2>Plan Your Dream Trip</h2>
+        <p>Fill in your details and we'll get back to you within 2 hours with a customised quote.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name *</label>
+            <input type="text" class="form-control" placeholder="Full Name" id="fname">
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" class="form-control" placeholder="+91 XXXXX XXXXX" id="fphone">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" class="form-control" placeholder="you@example.com">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Destination *</label>
+            <select class="form-control">
+              <option value="">Select Destination</option>
+              <optgroup label="International">
+                <option>Malaysia</option><option>Thailand</option><option>Bali</option>
+                <option>Mauritius</option><option>Maldives</option><option>Baku</option>
+                <option>Dubai</option><option>Singapore</option><option>Vietnam</option>
+              </optgroup>
+              <optgroup label="Domestic">
+                <option>Goa</option><option>Andaman</option><option>Kerala</option>
+                <option>Kashmir</option><option>Manali</option><option>Darjeeling</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>No. of Travellers</label>
+            <select class="form-control">
+              <option>1-2 People</option><option>3-5 People</option>
+              <option>6-10 People</option><option>10+ People</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Travel Month</label>
+            <select class="form-control">
+              <option>January</option><option>February</option><option>March</option>
+              <option>April</option><option>May</option><option>June</option>
+              <option>July</option><option>August</option><option>September</option>
+              <option>October</option><option>November</option><option>December</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Budget (Per Person)</label>
+            <select class="form-control">
+              <option>Under ₹15,000</option><option>₹15,000 – ₹25,000</option>
+              <option>₹25,000 – ₹50,000</option><option>Above ₹50,000</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Special Requirements</label>
+          <textarea class="form-control" placeholder="Any special requests, dietary needs, or questions..."></textarea>
+        </div>
+        <button class="btn-primary submit-btn" id="contactSubmit">Send My Enquiry →</button>
+        <p style="font-size:0.75rem;color:var(--text-muted);text-align:center;margin-top:1rem;">We respond within 2 hours · Mon–Sun 9AM–9PM</p>
+      </div>
+
+      <div class="contact-info-side scroll-reveal">
+        <p class="section-label">REACH US DIRECTLY</p>
+        <h3>We're Here to Help</h3>
+        <div class="contact-info-card">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Phone / WhatsApp</h4>
+            <p><a href="tel:+919880946746">+91 9880946746</a></p>
+            <p><a href="tel:+919952009397">+91 9952009397</a></p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-icon">✉</div>
+          <div>
+            <h4>Email</h4>
+            <p><a href="mailto:jollyjoyholidays@gmail.com">jollyjoyholidays@gmail.com</a></p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <h4>Office Hours</h4>
+            <p>Monday – Sunday</p>
+            <p>9:00 AM – 9:00 PM IST</p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-icon">⭐</div>
+          <div>
+            <h4>Google Reviews</h4>
+            <p>413+ verified reviews</p>
+            <p style="color:var(--gold);">★★★★★ 4.9 / 5.0</p>
+          </div>
+        </div>
+        <div style="margin-top:2rem;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);border-radius:16px;padding:1.5rem;text-align:center;">
+          <p style="font-size:0.875rem;color:var(--text-muted);margin-bottom:1rem;">Chat with us instantly on WhatsApp</p>
+          <a href="https://wa.me/919880946746?text=Hello! I want to enquire about a tour package." target="_blank" class="btn-primary" style="width:100%;justify-content:center;background:#25D366;">
+            💬 Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo"><span class="logo-jolly">JOLLY</span><span class="logo-holidays">HOLIDAYS</span> <span class="logo-dot">✈</span></div>
+      <p>Chennai's most trusted travel company.</p>
+      <div class="footer-socials"><a href="#">📸</a><a href="#">📘</a><a href="#">▶</a><a href="#">💬</a></div>
+    </div>
+    <div class="footer-links-col">
+      <h4>International Tours</h4>
+      <ul>
+        <li><a href="destination.html?dest=malaysia">Malaysia</a></li>
+        <li><a href="destination.html?dest=bali">Bali</a></li>
+        <li><a href="destination.html?dest=maldives">Maldives</a></li>
+        <li><a href="destination.html?dest=mauritius">Mauritius</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="domestic.html">Domestic Tours</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919880946746">+91 9880946746</a></li>
+        <li><a href="tel:+919952009397">+91 9952009397</a></li>
+        <li><a href="mailto:jollyjoyholidays@gmail.com">jollyjoyholidays@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Jolly Holidays. All Rights Reserved. | Chennai, Tamil Nadu</p>
+    <div class="footer-rating">⭐ 4.9/5 · 413+ Google Reviews</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919880946746" class="whatsapp-float" target="_blank">💬</a>
+
+<script src="main.js"></script>
+<script>
+document.getElementById('contactSubmit')?.addEventListener('click', () => {
+  const name = document.getElementById('fname').value;
+  const phone = document.getElementById('fphone').value;
+  const btn = document.getElementById('contactSubmit');
+  if (!name || !phone) {
+    if (!name) document.getElementById('fname').style.borderColor = '#ff4444';
+    if (!phone) document.getElementById('fphone').style.borderColor = '#ff4444';
+    return;
+  }
+  btn.textContent = '✓ Enquiry Sent! We\'ll call you soon.';
+  btn.style.background = '#2ecc71';
+  setTimeout(() => {
+    btn.textContent = 'Send My Enquiry →';
+    btn.style.background = '';
+  }, 4000);
+});
+</script>
+</body>
+</html>
